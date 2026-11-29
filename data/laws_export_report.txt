@@ -299,3 +299,32 @@ Dropped fields by entry:
 - section_221d3_below_market (app/modules/law_library/expanded_laws.py): penalties
 - section_221d3_below_market (app/modules/law_library/expanded_laws.py): related_forms
 - section_221d3_below_market (app/modules/law_library/expanded_laws.py): subcategory
+
+Situation export
+entries exported: 7
+fields dropped total: 14
+dropped field counts:
+- button: 7
+- workspace_tools: 7
+dropped fields by entry:
+- eviction (app/data/situation_guides.json): button
+- eviction (app/data/situation_guides.json): workspace_tools
+- repairs (app/data/situation_guides.json): button
+- repairs (app/data/situation_guides.json): workspace_tools
+- deposit (app/data/situation_guides.json): button
+- deposit (app/data/situation_guides.json): workspace_tools
+- retaliation (app/data/situation_guides.json): button
+- retaliation (app/data/situation_guides.json): workspace_tools
+- entry (app/data/situation_guides.json): button
+- entry (app/data/situation_guides.json): workspace_tools
+- harassment (app/data/situation_guides.json): button
+- harassment (app/data/situation_guides.json): workspace_tools
+- rent (app/data/situation_guides.json): button
+- rent (app/data/situation_guides.json): workspace_tools
+
+App how-to export
+entries exported: 5
+fields dropped total: 0
+source entries intentionally skipped: pressure_sequence_complaints_leaders_press, bp_mark_the_draft, bp_answer_a_mark, bp_submit_a_request, bp_sign_the_bill, bp_track_submission, bp_read_the_draft, bp_read_the_margin, bp_weigh_in_on_a_change, bp_record_a_position, bp_test_the_funding_math, bp_send_to_legislator, bp_teach_and_packet, bp_get_housing_help
+dropped field counts:
+dropped fields by entry:

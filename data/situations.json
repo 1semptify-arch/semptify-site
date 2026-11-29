@@ -1,0 +1,290 @@
+{
+  "generated": "2026-11-29",
+  "schema": [
+    "id",
+    "title",
+    "subject",
+    "intro",
+    "now_steps",
+    "tools",
+    "primary_cta"
+  ],
+  "source_files": [
+    "C:\\master-repo\\modules\\app-semptify-fastapi\\app\\data\\situation_guides.json"
+  ],
+  "entries": [
+    {
+      "id": "eviction",
+      "title": "You got an eviction notice",
+      "subject": "eviction",
+      "intro": "A notice is a document, not a done deal. What matters now is the date on it, the deadline it starts, and the record you keep from this moment.",
+      "now_steps": [
+        "Keep the notice itself — every page, and the envelope if it came by mail.",
+        "Write down the date you received it and how it was delivered — posted on the door, handed to you, or mailed.",
+        "Photograph or scan the notice so you have a copy that can't be lost.",
+        "Find the deadline on the notice. Minnesota eviction deadlines are short — count from the day you got it, not the day it was written.",
+        "Before you respond to the landlord, get the notice in front of a tenant advocate or legal aid office."
+      ],
+      "tools": [
+        {
+          "label": "Check your deadlines",
+          "href": "/gui/act/eviction-defense/calculate-deadlines",
+          "why": "Enter the date you were served — see what the clock looks like."
+        },
+        {
+          "label": "Eviction defense toolkit",
+          "href": "/eviction-defense",
+          "why": "Notices, defenses, forms, and procedures in one place."
+        },
+        {
+          "label": "See how timeline recording works",
+          "href": "/gui/record/timeline/create-event",
+          "why": "The date you were served is the first entry in your record."
+        },
+        {
+          "label": "Know your rights",
+          "href": "/law-library",
+          "why": "The statutes behind notice periods and deadlines."
+        }
+      ],
+      "primary_cta": {
+        "label": "Get legal help with this notice",
+        "href": "/help"
+      }
+    },
+    {
+      "id": "repairs",
+      "title": "Your landlord won't fix something",
+      "subject": "repair",
+      "intro": "Repair disputes are won on the paper trail: what was broken, when you reported it, and what happened next. Start that trail now, while the details are fresh.",
+      "now_steps": [
+        "Write a dated list of what is broken and when each problem started.",
+        "Photograph or video each problem — include something that shows the date.",
+        "Put the repair request in writing — text or email counts — and keep a copy.",
+        "Keep every reply from the landlord. If they don't reply, note the date you asked and the silence.",
+        "Look up the repair obligations that apply where you live before withholding rent or paying for repairs yourself — those steps have rules."
+      ],
+      "tools": [
+        {
+          "label": "See how journal recording works",
+          "href": "/gui/record/journal/create",
+          "why": "A dated note about the problem and every response."
+        },
+        {
+          "label": "See how timeline recording works",
+          "href": "/gui/record/timeline/create-event",
+          "why": "The day you reported it anchors everything after."
+        },
+        {
+          "label": "Know your rights",
+          "href": "/law-library",
+          "why": "Look up repair and habitability rules for your state."
+        },
+        {
+          "label": "Find help near you",
+          "href": "/help",
+          "why": "Tenant advocates handle repair disputes every day."
+        }
+      ],
+      "primary_cta": {
+        "label": "Look up repair rights",
+        "href": "/law-library"
+      }
+    },
+    {
+      "id": "deposit",
+      "title": "Your deposit is being withheld",
+      "subject": "deposit",
+      "intro": "Deposit disputes come down to records: what the unit looked like, what the law required the landlord to send you, and when. Gather yours while it's easy to find.",
+      "now_steps": [
+        "Find your move-in photos, the move-in checklist, and your lease.",
+        "Keep the deposit statement or itemization the landlord sent — or write down that none arrived, and when it was due.",
+        "Write down your move-out date and the day you returned the keys.",
+        "Keep every message about the deposit, including any promises made in person — write those down too.",
+        "Check the deadline your state gives landlords to return or itemize a deposit — missing it can change what they owe."
+      ],
+      "tools": [
+        {
+          "label": "See how timeline recording works",
+          "href": "/gui/record/timeline/create-event",
+          "why": "Move-out date, key return, and the itemization deadline — in order."
+        },
+        {
+          "label": "See how journal recording works",
+          "href": "/gui/record/journal/create",
+          "why": "The story of the deposit in dated entries."
+        },
+        {
+          "label": "Know your rights",
+          "href": "/law-library",
+          "why": "Deposit deadlines and penalties differ by state."
+        },
+        {
+          "label": "Find help near you",
+          "href": "/help",
+          "why": "Legal aid handles deposit claims routinely."
+        }
+      ],
+      "primary_cta": {
+        "label": "Look up deposit rules",
+        "href": "/law-library"
+      }
+    },
+    {
+      "id": "retaliation",
+      "title": "You think you're being punished for speaking up",
+      "subject": "retaliation",
+      "intro": "Retaliation is about sequence: what you did, and what the landlord did right after. The timeline is the evidence — build it carefully and let the dates speak.",
+      "now_steps": [
+        "Write down what you did — asked for a repair, reported a problem, joined with other tenants — with the date.",
+        "Write down what changed after — a rent increase, a notice, threats, a sudden rule — with the date.",
+        "Put the two lists side by side. In Minnesota, an adverse action soon after a protected one can be presumed retaliatory.",
+        "Save every message from before and after. The tone change is part of the record.",
+        "Keep doing everything you're required to do — pay rent on time, follow the lease — so the record stays clean on your side."
+      ],
+      "tools": [
+        {
+          "label": "See how timeline recording works",
+          "href": "/gui/record/timeline/create-event",
+          "why": "Protected action, then adverse action — the order is the argument."
+        },
+        {
+          "label": "See how journal recording works",
+          "href": "/gui/record/journal/create",
+          "why": "Dated private notes about each incident."
+        },
+        {
+          "label": "Know your rights",
+          "href": "/law-library",
+          "why": "Retaliation protections vary by state."
+        },
+        {
+          "label": "Find help near you",
+          "href": "/help",
+          "why": "Advocates can read the sequence with you."
+        }
+      ],
+      "primary_cta": {
+        "label": "Get help from a tenant advocate",
+        "href": "/help"
+      }
+    },
+    {
+      "id": "entry",
+      "title": "Your landlord entered without notice",
+      "subject": "lease",
+      "intro": "Landlords generally can't enter whenever they want — notice rules live in your lease and your state's law. Each unannounced entry is a fact worth recording the same day.",
+      "now_steps": [
+        "Write down the date, the time, and how you know they were there — you saw them, a neighbor did, things were moved.",
+        "Note anyone who witnessed it or any camera that may have caught it.",
+        "Save any message where they mentioned coming by — before or after.",
+        "Check the entry clause in your lease so you can compare what it says to what happened.",
+        "If they left a note or notice, keep it — even a bad-faith notice is evidence."
+      ],
+      "tools": [
+        {
+          "label": "See how timeline recording works",
+          "href": "/gui/record/timeline/create-event",
+          "why": "Each entry is a dated event; a pattern needs all of them."
+        },
+        {
+          "label": "See how journal recording works",
+          "href": "/gui/record/journal/create",
+          "why": "A dated private log of every unannounced visit."
+        },
+        {
+          "label": "Know your rights",
+          "href": "/law-library",
+          "why": "Entry rules and notice requirements, plus state law."
+        },
+        {
+          "label": "Find help near you",
+          "href": "/help",
+          "why": "If entries continue, an advocate can help you respond in writing."
+        }
+      ],
+      "primary_cta": {
+        "label": "Look up entry rules",
+        "href": "/law-library"
+      }
+    },
+    {
+      "id": "harassment",
+      "title": "Your landlord is harassing or threatening you",
+      "subject": "safety",
+      "intro": "Two things matter at once: your safety right now, and the record of every incident. Handle the first one first — help lines exist for exactly this.",
+      "now_steps": [
+        "If you feel unsafe right now, treat that as the emergency it is — contact local help before anything on this page.",
+        "Save every message — texts, emails, voicemails, letters. Don't delete the upsetting ones; they are the record.",
+        "Write down each incident the day it happens: date, time, what was said or done, who saw it.",
+        "Keep a log of unannounced visits and drive-bys — patterns only show when every instance is recorded.",
+        "Tell someone you trust what's happening, so you're not carrying it alone."
+      ],
+      "tools": [
+        {
+          "label": "Find help now",
+          "href": "/help",
+          "why": "Crisis lines, tenant advocates, and legal aid."
+        },
+        {
+          "label": "See how journal recording works",
+          "href": "/gui/record/journal/create",
+          "why": "Dated private notes about each incident."
+        },
+        {
+          "label": "See how timeline recording works",
+          "href": "/gui/record/timeline/create-event",
+          "why": "The pattern is the point; the timeline shows it."
+        },
+        {
+          "label": "Know your rights",
+          "href": "/law-library",
+          "why": "Harassment and quiet-enjoyment rules."
+        }
+      ],
+      "primary_cta": {
+        "label": "Find help now",
+        "href": "/help"
+      }
+    },
+    {
+      "id": "rent",
+      "title": "Your rent is being raised",
+      "subject": "rent",
+      "intro": "A rent increase has rules around it — notice periods, lease terms, and sometimes local limits. Check the notice against the rules before deciding what it means.",
+      "now_steps": [
+        "Keep the increase notice and write down the date you received it.",
+        "Check your lease — is the increase inside a fixed term, or at renewal? Leases usually control when rent can change.",
+        "Find the notice period your lease and state require, and count whether they gave it.",
+        "Save every message about the increase, including anything said in person — write those down with dates.",
+        "If the increase follows a repair request or complaint, note that sequence — it can matter."
+      ],
+      "tools": [
+        {
+          "label": "See how timeline recording works",
+          "href": "/gui/record/timeline/create-event",
+          "why": "When you got the notice versus when your lease ends."
+        },
+        {
+          "label": "See how journal recording works",
+          "href": "/gui/record/journal/create",
+          "why": "Dated notes on the notice and every conversation."
+        },
+        {
+          "label": "Know your rights",
+          "href": "/law-library",
+          "why": "Notice periods and any local rent rules."
+        },
+        {
+          "label": "Find help near you",
+          "href": "/help",
+          "why": "Some increases can be challenged — ask first."
+        }
+      ],
+      "primary_cta": {
+        "label": "Look up rent increase rules",
+        "href": "/law-library"
+      }
+    }
+  ]
+}

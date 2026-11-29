@@ -113,7 +113,10 @@ def run(root: Path, dist: Path) -> dict:
             failures.append(f"{url}: rendered page is missing the last-checked date")
         if "Source:" not in text:
             failures.append(f"{url}: rendered page is missing the source line")
-        for href in external_anchors(text):
+        for match in re.finditer(r"<a\b[^>]*\bhref=\"(https?://[^\"]+)\"[^>]*>", text, flags=re.I):
+            if 'data-app-link="true"' in match.group(0):
+                continue
+            href = match.group(1)
             external_count += 1
             host = urlsplit(href).netloc.lower()
             if host not in allowed:

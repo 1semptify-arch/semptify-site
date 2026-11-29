@@ -17,7 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_ROOT = ROOT.parent / "modules" / "app-semptify-fastapi"
 BASE_LAWS = APP_ROOT / "app" / "data" / "laws" / "laws.json"
 EXPANDED_LAWS = APP_ROOT / "app" / "modules" / "law_library" / "expanded_laws.py"
+SITUATION_GUIDES = APP_ROOT / "app" / "data" / "situation_guides.json"
+HOWTO_GUIDES = APP_ROOT / "app" / "data" / "howto" / "guides.json"
 OUT = ROOT / "data" / "laws.json"
+SITUATIONS_OUT = ROOT / "data" / "situations.json"
+HOWTO_OUT = ROOT / "data" / "howto_app.json"
 REPORT = ROOT / "data" / "laws_export_report.txt"
 
 CITATION_CORRECTIONS = {
@@ -78,9 +82,98 @@ def normalize(entry: dict, source: str, dropped: list[dict]) -> dict:
     return row
 
 
+SITUATION_SCHEMA_KEYS = [
+    "id",
+    "title",
+    "subject",
+    "intro",
+    "now_steps",
+    "tools",
+    "primary_cta",
+]
+
+HOWTO_SCHEMA_KEYS = [
+    "id",
+    "title",
+    "summary",
+    "steps",
+    "tips",
+    "related_subjects",
+    "source",
+    "status",
+]
+
+
+def normalize_situation(entry_id: str, entry: dict, source: str, dropped: list[dict]) -> dict:
+    row = {key: entry.get(key) for key in SITUATION_SCHEMA_KEYS}
+    row["id"] = entry_id
+    for key in sorted(entry):
+        if key not in SITUATION_SCHEMA_KEYS:
+            dropped.append({"id": entry_id, "source": source, "field": key})
+    if not row["title"] or not row["intro"] or not row["now_steps"]:
+        raise ValueError(f"situation entry missing required content: {entry_id}")
+    return row
+
+
+def export_situations() -> tuple[int, list[dict]]:
+    raw = json.loads(SITUATION_GUIDES.read_text(encoding="utf-8"))
+    dropped: list[dict] = []
+    entries = [
+        normalize_situation(entry_id, dict(entry), "app/data/situation_guides.json", dropped)
+        for entry_id, entry in raw.items()
+    ]
+    payload = {
+        "generated": date.today().isoformat(),
+        "schema": SITUATION_SCHEMA_KEYS,
+        "source_files": [str(SITUATION_GUIDES)],
+        "entries": entries,
+    }
+    SITUATIONS_OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return len(entries), dropped
+
+
+def export_howto_app() -> tuple[int, list[dict], list[str]]:
+    raw = json.loads(HOWTO_GUIDES.read_text(encoding="utf-8"))
+    dropped: list[dict] = []
+    skipped: list[str] = []
+    entries: list[dict] = []
+    for guide in raw.get("guides", []):
+        guide_id = str(guide.get("id") or "")
+        if not guide_id.startswith("app_") or guide.get("status") != "published":
+            skipped.append(guide_id or "(missing id)")
+            continue
+        row = {key: guide.get(key) for key in HOWTO_SCHEMA_KEYS}
+        for key in sorted(guide):
+            if key not in HOWTO_SCHEMA_KEYS:
+                dropped.append({"id": guide_id, "source": "app/data/howto/guides.json", "field": key})
+        entries.append(row)
+    payload = {
+        "generated": date.today().isoformat(),
+        "source_updated": raw.get("updated"),
+        "schema": HOWTO_SCHEMA_KEYS,
+        "source_files": [str(HOWTO_GUIDES)],
+        "entries": entries,
+    }
+    HOWTO_OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return len(entries), dropped, skipped
+
+
+def dropped_lines(title: str, entries_exported: int, dropped: list[dict], skipped: list[str] | None = None) -> list[str]:
+    counts = Counter(item["field"] for item in dropped)
+    lines = ["", title, f"entries exported: {entries_exported}", f"fields dropped total: {len(dropped)}"]
+    if skipped:
+        lines.append("source entries intentionally skipped: " + ", ".join(skipped))
+    lines.append("dropped field counts:")
+    lines.extend(f"- {field}: {count}" for field, count in sorted(counts.items()))
+    lines.append("dropped fields by entry:")
+    lines.extend(f"- {item['id']} ({item['source']}): {item['field']}" for item in dropped)
+    return lines
+
+
 def main() -> int:
-    if not BASE_LAWS.exists() or not EXPANDED_LAWS.exists():
-        missing = [str(p) for p in (BASE_LAWS, EXPANDED_LAWS) if not p.exists()]
+    required_sources = (BASE_LAWS, EXPANDED_LAWS, SITUATION_GUIDES, HOWTO_GUIDES)
+    if not all(path.exists() for path in required_sources):
+        missing = [str(p) for p in required_sources if not p.exists()]
         raise FileNotFoundError("missing app source file(s): " + ", ".join(missing))
 
     base = json.loads(BASE_LAWS.read_text(encoding="utf-8"))
@@ -115,6 +208,8 @@ def main() -> int:
         "entries": entries,
     }
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    situation_count, situation_dropped = export_situations()
+    howto_count, howto_dropped, howto_skipped = export_howto_app()
 
     counts = Counter(item["field"] for item in dropped)
     lines = [
@@ -140,8 +235,13 @@ def main() -> int:
     lines.extend(["", "Dropped fields by entry:"])
     for item in dropped:
         lines.append(f"- {item['id']} ({item['source']}): {item['field']}")
+    lines.extend(dropped_lines("Situation export", situation_count, situation_dropped))
+    lines.extend(dropped_lines("App how-to export", howto_count, howto_dropped, howto_skipped))
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"exported {len(entries)} law entries; dropped {len(dropped)} non-schema fields; report: {REPORT}")
+    print(
+        f"exported {len(entries)} law entries, {situation_count} situations, {howto_count} app how-to guides; "
+        f"report: {REPORT}"
+    )
     return 0
 
 
