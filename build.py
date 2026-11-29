@@ -236,8 +236,18 @@ def contextbar_html(page: dict, site: dict, pillars: list[dict], promises: list[
         overflow = details_nav("Statuses", [(f"/toolbox/#status-{s}", STATUS_LABELS[s], False) for s in ("live", "partial", "planned", "vision")])
     elif section in {"policy", "about", "contact"}:
         inline.extend(['<a href="/promises/">Promises</a>', '<a href="/privacy/">Privacy</a>', '<a href="/contact/">Contact</a>'])
-    elif section == "help":
-        inline.extend(['<a href="/path/information/">Know your rights</a>', '<a href="/library/">Library</a>'])
+    elif section == "help" or section.startswith("help/"):
+        inline.extend(['<a href="/help/emergency/">Emergency</a>', '<a href="/help/legal-help/">Legal help</a>', '<a href="/help/records/">Records</a>'])
+        overflow = details_nav("Help topics", [
+            ("/help/", "Help home", page["url"] == "/help/"),
+            ("/help/emergency/", "Emergency", page["url"] == "/help/emergency/"),
+            ("/help/legal-help/", "Legal help", page["url"] == "/help/legal-help/"),
+            ("/help/court/", "Court", page["url"] == "/help/court/"),
+            ("/help/records/", "Records", page["url"] == "/help/records/"),
+            ("/help/talking-to-your-landlord/", "Talking to your landlord", page["url"] == "/help/talking-to-your-landlord/"),
+            ("/help/faq/", "FAQ", page["url"] == "/help/faq/"),
+            ("/help/contact/", "Contact", page["url"] == "/help/contact/"),
+        ])
     elif section == "library" or section.startswith("library/"):
         inline.extend(['<a href="/library/law/">Law library</a>', '<a href="/library/situations/">Situations</a>', '<a href="/library/how-to/">How-to guides</a>'])
         overflow = details_nav("Library sections", [
