@@ -65,7 +65,7 @@ def check_external(urls: list[str], root: Path) -> tuple[list[str], list[str], i
                 status = exc.code
                 final_url = exc.geturl()
                 error = f"HTTP {exc.code}"
-                if method == "HEAD" and exc.code in {403, 405, 501}:
+                if method == "HEAD" and exc.code in {403, 404, 405, 501}:
                     continue
                 break
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
@@ -77,7 +77,7 @@ def check_external(urls: list[str], root: Path) -> tuple[list[str], list[str], i
         if status in {404, 410}:
             dead.append(line)
         time.sleep(1)
-    report_dir = root / "_verify" / "phase2a"
+    report_dir = root / "_verify" / "external"
     report_dir.mkdir(parents=True, exist_ok=True)
     (report_dir / "external-check.txt").write_text("\n".join(results) + "\n", encoding="utf-8")
     return results, dead, len(urls)
