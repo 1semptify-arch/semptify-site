@@ -1591,6 +1591,26 @@
       "slot": "p01.glossary",
       "wing": "renters",
       "source": "site"
+    },
+    {
+      "id": "site_search",
+      "name": "Site search",
+      "purpose": "Help people find public information on this site without tracking or outside services.",
+      "group": "information",
+      "status": "partial",
+      "level": "L0",
+      "engine": "content",
+      "today": "A static keyword search covers the public pages on this site only.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [
+        "/search/"
+      ],
+      "note": "Added because the frozen register had no shared.search row. Partial means simple keyword matching over this site only, not a full research or app search tool.",
+      "queue_ref": "",
+      "slot": "shared.search",
+      "wing": "shared",
+      "source": "site"
     }
   ]
 }

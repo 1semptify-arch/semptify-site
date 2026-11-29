@@ -92,7 +92,7 @@ def run(root: Path, dist: Path) -> dict:
     for path in sorted((root / "content").rglob("*.html")):
         meta = front_matter(path)
         section = meta.get("section", "")
-        if section.startswith("library") or section.startswith("help"):
+        if section.startswith("library") or section.startswith("help") or section == "search":
             metadata_checked += 1
             for key in ("reviewed", "source", "review_status"):
                 if not meta.get(key):
@@ -105,7 +105,7 @@ def run(root: Path, dist: Path) -> dict:
     glossary_terms = 0
     for path in html_files(dist):
         url = dist_url(dist, path)
-        if not (url.startswith("/library/") or url == "/library/" or url.startswith("/help/") or url == "/help/"):
+        if not (url.startswith("/library/") or url == "/library/" or url.startswith("/help/") or url == "/help/" or url == "/search/"):
             continue
         text = path.read_text(encoding="utf-8")
         if "Review status: beta - adapted from unreviewed source material; not yet checked against the official text." not in text and "Review status: vetted" not in text:

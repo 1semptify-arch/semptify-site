@@ -350,6 +350,7 @@ def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], 
     site_read_links = {
         "glossary": ("/library/glossary/", "Read it here"),
         "situation_guides": ("/library/situations/", "Read it on this site"),
+        "site_search": ("/search/", "Read it here"),
     }
     site_read = ""
     if entry_id in site_read_links:
@@ -454,10 +455,60 @@ def augment_content(page: dict, site: dict, pillars: list[dict], promises: list[
     return body
 
 
+def render_search_directory(pages: list[dict]) -> str:
+    by_url = {page["url"]: page for page in pages}
+
+    def direct_children(prefix: str) -> list[str]:
+        return sorted(
+            url for url in by_url
+            if url.startswith(prefix) and url != prefix and len(url.strip("/").split("/")) == 2
+        )
+
+    groups = [
+        ("Library", ["/library/", "/library/law/", "/library/law/states/", "/library/situations/", "/library/how-to/", "/library/glossary/"]),
+        ("Help", ["/help/"] + direct_children("/help/")),
+        ("The path", ["/path/"] + direct_children("/path/")),
+        ("Who it is for", ["/for/"] + direct_children("/for/")),
+        ("Promise register", ["/toolbox/"]),
+    ]
+    parts = ['<section class="search-directory"><h2>Directory</h2><p>Use these section links when you do not want to search.</p>']
+    for label, urls in groups:
+        rows = []
+        for url in urls:
+            page = by_url.get(url)
+            if not page:
+                continue
+            rows.append(
+                f'<li><a href="{esc(url)}"><span>{esc(page["meta"]["title"])}</span>'
+                f'<small>{esc(page["meta"]["description"][:90])}</small></a></li>'
+            )
+        if rows:
+            parts.append(f'<h3>{esc(label)}</h3>')
+            parts.append('<ul class="link-list">' + "".join(rows) + "</ul>")
+    parts.append('</section>')
+    return "\n".join(parts)
+
+
+def rendered_plain_text(html_text: str) -> str:
+    match = re.search(r"<main\b.*?</main>", html_text, flags=re.S | re.I)
+    text = match.group(0) if match else html_text
+    text = re.sub(r"<script\b.*?</script>", " ", text, flags=re.S | re.I)
+    text = re.sub(r"<style\b.*?</style>", " ", text, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def search_safe_text(text: str) -> str:
+    text = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", " ", text)
+    text = re.sub(r"(?<!\d)(?:\(?\d{3}\)?[-. ]?)\d{3}[-. ]\d{4}(?!\d)", " ", text)
+    text = re.sub(r"\b(?:911|988|211)\b", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def review_block_html(page: dict) -> str:
     meta = page["meta"]
     section = meta.get("section", "")
-    if not (section.startswith("library") or section.startswith("help")):
+    if not (section.startswith("library") or section.startswith("help") or section == "search"):
         return ""
     status = meta.get("review_status", "beta")
     if status == "vetted":
@@ -475,10 +526,11 @@ def review_block_html(page: dict) -> str:
     )
 
 
-def render_page(page: dict, site: dict, pillars: list[dict], promises: list[dict], template: str) -> str:
+def render_page(page: dict, site: dict, pillars: list[dict], promises: list[dict], template: str, search_directory: str = "") -> str:
     meta = page["meta"]
     app_base = site.get("app_base", "https://semptify.org/app")
     content = augment_content(page, site, pillars, promises, app_base)
+    content = content.replace("{{search_directory}}", search_directory)
     content = replace_app_tokens(content, app_base)
     section = meta.get("section", "")
     if section.startswith("library") or section.startswith("help"):
@@ -511,16 +563,27 @@ def build() -> list[dict]:
     promises = promises_data.get("entries", promises_data if isinstance(promises_data, list) else [])
     template = (TEMPLATES / "base.html").read_text(encoding="utf-8")
     pages = read_pages()
+    search_directory = render_search_directory(pages)
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     if STATIC.exists():
         shutil.copytree(STATIC, DIST / "static")
     manifest = []
+    search_entries = []
     for page in pages:
-        html_text = render_page(page, site, pillars, promises, template)
+        html_text = render_page(page, site, pillars, promises, template, search_directory)
         page["output"].parent.mkdir(parents=True, exist_ok=True)
         page["output"].write_text(html_text, encoding="utf-8")
+        noindex = page["meta"].get("noindex", "").lower() in {"1", "true", "yes"}
+        if page["url"] not in {"/404.html", "/search/"} and not noindex:
+            search_entries.append({
+                "title": page["meta"]["title"],
+                "url": page["url"],
+                "section": page["meta"]["section"],
+                "description": search_safe_text(page["meta"]["description"])[:160],
+                "text": search_safe_text(rendered_plain_text(html_text))[:600],
+            })
         manifest.append({
             "url": page["url"],
             "source": page["rel"],
@@ -535,6 +598,12 @@ def build() -> list[dict]:
             "status": page["meta"].get("status", ""),
         })
     (DIST / "build-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (DIST / "search").mkdir(parents=True, exist_ok=True)
+    search_payload = {
+        "generated": "build",
+        "entries": sorted(search_entries, key=lambda item: (item["section"], item["title"])),
+    }
+    (DIST / "search" / "index.json").write_text(json.dumps(search_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     base_url = site.get("site_url", "https://semptify.org").rstrip("/")
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for item in sorted(manifest, key=lambda x: x["url"]):

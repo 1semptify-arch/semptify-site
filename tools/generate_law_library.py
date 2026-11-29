@@ -261,10 +261,10 @@ def library_index(entries: list[dict]) -> str:
   </ul>
 </section>
 <section>
-  <h2>Still being written</h2>
-  <p>Search is not finished. The interim page is still useful and points to information that exists today rather than ending in a dead link.</p>
+  <h2>Search</h2>
+  <p>Keyword search covers the public pages on this site only. It is partial because it is a simple word match, not a full research tool.</p>
   <ul class="link-list">
-    <li><a href="/search/"><span>Search</span><small>being written; site sections listed</small></a></li>
+    <li><a href="/search/"><span>Search this site</span><small>available now, partial</small></a></li>
   </ul>
 </section>
 <section>

@@ -1,25 +1,24 @@
 ---
 title: Search
-description: Static search is being written. Use this section index to reach the site's real pages now.
+description: Keyword search over the public pages on this static site, with a plain directory when JavaScript is off.
 section: search
-kicker: Being written
-status: planned
+kicker: Search
+status: partial
 reviewed: 2026-11-29
-source: Written for this static site as an honest interim page
+source: Generated from this site's own rendered pages; keyword search covers this site only
 review_status: beta
-next: /library/|Next: return to the library
+next: /library/|Next: browse the library
 ---
-<section class="notice">
-  <h2>Being written</h2>
-  <p>A static, on-page search index is being built. It will not use tracking, storage, forms, or network requests.</p>
-</section>
 <section>
-  <h2>Browse the site</h2>
-  <ul class="link-list">
-    <li><a href="/library/"><span>Library</span><small>legal information and guides</small></a></li>
-    <li><a href="/help/"><span>Help</span><small>official help channels</small></a></li>
-    <li><a href="/path/"><span>The path</span><small>six ordered steps</small></a></li>
-    <li><a href="/toolbox/"><span>Promise register</span><small>honest tool status</small></a></li>
-    <li><a href="/for/"><span>Who it is for</span><small>audience starting points</small></a></li>
-  </ul>
+  <h2>Search this site</h2>
+  <p>This searches only the public pages on this site. It does not search the separate app, send your query anywhere, or use outside services.</p>
+  <form class="search-form" action="/search/" method="get" role="search">
+    <label for="search-q">Search words</label>
+    <input id="search-q" name="q" type="search" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <p id="search-status" class="meta-line">Without JavaScript, use the directory below.</p>
+  <ul id="search-results" class="link-list search-results"></ul>
 </section>
+{{search_directory}}
+<script src="/static/search.js" defer></script>

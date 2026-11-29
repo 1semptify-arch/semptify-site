@@ -69,7 +69,7 @@ a:focus-visible, summary:focus-visible {
 .header-line { max-width: 72rem; margin: 0 auto; padding: 0.7rem 1rem; display: flex; align-items: center; gap: 1rem; }
 .wordmark { font-weight: 750; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.02em; min-height: 44px; display: inline-flex; align-items: center; }
 .primary-nav { display: flex; gap: 0.2rem; margin-left: auto; flex-wrap: wrap; }
-.primary-nav a, .mobile-menu a, .help-action { min-height: 44px; display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; text-decoration: none; border-radius: 0.25rem; }
+.primary-nav a, .mobile-menu a, .help-action, .search-action { min-height: 44px; display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; text-decoration: none; border-radius: 0.25rem; }
 .primary-nav a[aria-current="page"], .mobile-menu a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
 .help-action { background: var(--accent); color: var(--accent-ink); font-weight: 700; white-space: nowrap; }
 .mobile-menu { display: none; margin-left: auto; position: relative; }
@@ -130,6 +130,13 @@ dd { margin: 0.15rem 0 0.5rem; }
 .next-step { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--hairline); }
 .next-step a { min-height: 44px; display: flex; justify-content: space-between; align-items: center; background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: 0.9rem 1rem; font-weight: 750; font-size: 1.12rem; }
 .notice { border-left: 3px solid var(--accent); padding: 0.5rem 0 0.5rem 1rem; margin: 1.5rem 0; color: var(--muted); }
+.search-form { display: grid; gap: 0.55rem; margin: 1.2rem 0; }
+.search-form label { font-weight: 750; }
+.search-form input { min-height: 44px; padding: 0.55rem 0.7rem; border: 1px solid var(--hairline); border-radius: 0.25rem; background: var(--paper); color: var(--ink); font: inherit; }
+.search-form button { min-height: 44px; width: fit-content; padding: 0.55rem 0.9rem; border: 0; border-radius: 0.25rem; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 750; cursor: pointer; }
+.search-results:empty { margin: 0; }
+.search-results p { margin: -0.4rem 0 0.8rem; color: var(--muted); font-size: 0.94rem; }
+.search-directory h3 { margin-top: 1.4rem; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 0.6rem 0.45rem; border-bottom: 1px solid var(--hairline); vertical-align: top; }
