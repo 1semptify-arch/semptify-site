@@ -12,6 +12,7 @@ import importlib.util
 import json
 import re
 import shutil
+import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -494,6 +495,9 @@ def run_check() -> int:
         return 2
     failures: list[str] = []
     reports: list[str] = []
+    gates_dir = str(ROOT / "gates")
+    if gates_dir not in sys.path:
+        sys.path.insert(0, gates_dir)
     for gate_path in sorted((ROOT / "gates").glob("gate_*.py")):
         spec = importlib.util.spec_from_file_location(gate_path.stem, gate_path)
         module = importlib.util.module_from_spec(spec)
