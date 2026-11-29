@@ -1,0 +1,1556 @@
+{
+  "exported_from": "app/modules/portal/toolbox.py frozen snapshot",
+  "entries": [
+    {
+      "id": "situation_picker",
+      "name": "What happened?",
+      "purpose": "Pick your situation in plain words and see where to begin.",
+      "group": "start",
+      "status": "live",
+      "level": "L0",
+      "engine": "content",
+      "today": "Open the start page and choose what happened.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "preamble",
+        "portal"
+      ],
+      "promised_on": [
+        "/",
+        "/portal",
+        "/services"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "front.door",
+      "wing": "shared",
+      "source": "toolbox"
+    },
+    {
+      "id": "situation_guides",
+      "name": "Do this now guides",
+      "purpose": "Short steps to take tonight, before details are forgotten or lost.",
+      "group": "start",
+      "status": "live",
+      "level": "L0",
+      "engine": "content",
+      "today": "Pick a situation guide from the home page.",
+      "today_path": "/",
+      "backed_by": [
+        "portal"
+      ],
+      "promised_on": [
+        "/"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p01.guides",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "crisis_resources",
+      "name": "Crisis and emergency lines",
+      "purpose": "Phone numbers for urgent help, listed neutrally.",
+      "group": "start",
+      "status": "live",
+      "level": "L0",
+      "engine": "help",
+      "today": "Call 211 for basic needs or 988 for a mental health crisis.",
+      "today_path": "/help",
+      "backed_by": [],
+      "promised_on": [
+        "/help",
+        "/about"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "shared.help",
+      "wing": "shared",
+      "source": "toolbox"
+    },
+    {
+      "id": "help_center",
+      "name": "Help center",
+      "purpose": "Common questions, how storage works, and where real legal help is.",
+      "group": "start",
+      "status": "live",
+      "level": "L0",
+      "engine": "help",
+      "today": "Read the help page.",
+      "today_path": "/help",
+      "backed_by": [],
+      "promised_on": [
+        "/help",
+        "/contact"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "shared.help",
+      "wing": "shared",
+      "source": "toolbox"
+    },
+    {
+      "id": "credit_report_guide",
+      "name": "Credit report guide",
+      "purpose": "Teach a person to pull and read their own credit reports. Semptify never sees them.",
+      "group": "start",
+      "status": "planned",
+      "level": "L0",
+      "engine": "content",
+      "today": "The official source for your reports is the U.S. consumer protection agency.",
+      "today_path": "https://www.consumerfinance.gov/",
+      "backed_by": [],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "plan-20261027-semptify-feature-credit-report-pull-guid-cf67",
+      "slot": "p02.credit",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "document_vault",
+      "name": "Document vault",
+      "purpose": "Keep leases, photos, receipts, and notices in your own Google Drive, Dropbox, or OneDrive.",
+      "group": "record",
+      "status": "partial",
+      "level": "L1",
+      "engine": "record",
+      "today": "Connect your own storage from the start page.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "vault",
+        "storage",
+        "vault_engine",
+        "cloud_sync"
+      ],
+      "promised_on": [
+        "/donate",
+        "/privacy",
+        "/portal"
+      ],
+      "note": "All three storage providers exist in code. Moving every record type into your own storage is about 40% done.",
+      "queue_ref": "",
+      "slot": "p03.vault",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "timeline",
+      "name": "Unified timeline",
+      "purpose": "Every event in your tenancy, in order, in one place.",
+      "group": "record",
+      "status": "live",
+      "level": "L1",
+      "engine": "record",
+      "today": "Start from the start page, then open the timeline.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "timeline"
+      ],
+      "promised_on": [
+        "/donate",
+        "/portal"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p04.timeline",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "journal",
+      "name": "Journal",
+      "purpose": "Write down what happened, when it happened.",
+      "group": "record",
+      "status": "live",
+      "level": "L1",
+      "engine": "record",
+      "today": "Start from the start page, then open the journal.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "journal"
+      ],
+      "promised_on": [
+        "/document-everything"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p03.tools",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "purpose": "Court dates, deadlines, and everything in your tenancy on one calendar.",
+      "group": "record",
+      "status": "live",
+      "level": "L1",
+      "engine": "record",
+      "today": "Start from the start page, then open the calendar.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "calendar"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p03.tools",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "contacts_log",
+      "name": "Contacts and call log",
+      "purpose": "Who you talked to, when, and what was said.",
+      "group": "record",
+      "status": "live",
+      "level": "L1",
+      "engine": "record",
+      "today": "Start from the start page, then open contacts.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "contacts",
+        "communication"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p03.tools",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "rent_ledger",
+      "name": "Rent ledger",
+      "purpose": "A record of every payment and every charge.",
+      "group": "record",
+      "status": "live",
+      "level": "L1",
+      "engine": "record",
+      "today": "Start from the start page, then open the rent ledger.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "rent"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p03.tools",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "quick_capture",
+      "name": "Quick capture",
+      "purpose": "Save a photo, file, voice note, or call in a few taps.",
+      "group": "record",
+      "status": "live",
+      "level": "L1",
+      "engine": "record",
+      "today": "Start from the start page.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "intake",
+        "documents"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p03.tools",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "document_center",
+      "name": "Document center",
+      "purpose": "See and organize everything you have saved.",
+      "group": "record",
+      "status": "live",
+      "level": "L1",
+      "engine": "record",
+      "today": "Start from the start page.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "document_center",
+        "briefcase"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p04.center",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "retaliation_tracker",
+      "name": "Retaliation tracker",
+      "purpose": "Track what happened after you asserted a right, in order.",
+      "group": "record",
+      "status": "live",
+      "level": "L1",
+      "engine": "record",
+      "today": "Start from the start page.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "dispute_tracker"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p03.tools",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "timestamp_seal",
+      "name": "Dated fingerprint for documents",
+      "purpose": "Create a fingerprint of a file so anyone can check later that it was not changed.",
+      "group": "record",
+      "status": "partial",
+      "level": "L1",
+      "engine": "trust",
+      "today": "Upload a document to your vault \u2014 every upload automatically gets a certificate with a fingerprint and an independent timestamp.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "vault",
+        "storage"
+      ],
+      "promised_on": [
+        "/privacy"
+      ],
+      "note": "Vault uploads already create a certificate: a SHA-256 fingerprint plus an RFC 3161 third-party timestamp (a self-signed fallback is marked when the outside service is unreachable). A stand-alone browser-side fingerprint tool is still planned. The privacy page wrongly said 'blockchain' \u2014 corrected 2026-11-06.",
+      "queue_ref": "",
+      "slot": "p03.seal",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "fems",
+      "name": "Forensic documentation system (FEMS)",
+      "purpose": "Organize case documents with a chain of custody.",
+      "group": "record",
+      "status": "partial",
+      "level": "L1",
+      "engine": "record",
+      "today": "Use the document center for now.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "fems"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p04.fems",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "law_library",
+      "name": "Know your rights law library",
+      "purpose": "Housing law in plain words, with the official source shown for every fact.",
+      "group": "know",
+      "status": "partial",
+      "level": "L0",
+      "engine": "content",
+      "today": "Open the law library.",
+      "today_path": "/law-library",
+      "backed_by": [
+        "law_library",
+        "state_laws",
+        "context_engine"
+      ],
+      "promised_on": [
+        "/",
+        "/donate",
+        "/hello",
+        "/services"
+      ],
+      "note": "Minnesota is the deepest. Other states have entries but uneven depth, and content is still marked BETA. The donate page's present-tense '35 states' claim was corrected 2026-11-06; its remaining 'all 50 states + DC' mentions are Phase 2 / impact-with-funding goals, clearly future.",
+      "queue_ref": "",
+      "slot": "p01.library",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "situation_research",
+      "name": "Go deeper on your situation",
+      "purpose": "Find the statutes, cases, and agency rules that fit your exact situation.",
+      "group": "know",
+      "status": "partial",
+      "level": "L0",
+      "engine": "content",
+      "today": "Search the law library by topic.",
+      "today_path": "/law-library",
+      "backed_by": [
+        "legal_analysis",
+        "context_engine",
+        "law_linker"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p02.research",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "read_aloud",
+      "name": "Read aloud",
+      "purpose": "Have any page read to you instead of reading it.",
+      "group": "know",
+      "status": "planned",
+      "level": "L0",
+      "engine": "page",
+      "today": "Your device's built-in screen reader works on every Semptify page.",
+      "today_path": "",
+      "backed_by": [
+        "voice"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "",
+      "wing": "shared",
+      "source": "toolbox"
+    },
+    {
+      "id": "languages",
+      "name": "Other languages",
+      "purpose": "Semptify in the languages tenants actually speak.",
+      "group": "know",
+      "status": "partial",
+      "level": "L0",
+      "engine": "content",
+      "today": "Site navigation and shared text come in 13 languages \u2014 pick yours in the footer.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Machine-translated chrome (nav, footer, help labels) in 13 catalogs; page bodies are still English. Human review is planned before pages translate.",
+      "queue_ref": "",
+      "slot": "",
+      "wing": "shared",
+      "source": "toolbox"
+    },
+    {
+      "id": "eviction_defense",
+      "name": "Eviction defense",
+      "purpose": "Understand an eviction notice and calculate your deadlines.",
+      "group": "act",
+      "status": "partial",
+      "level": "L1",
+      "engine": "action",
+      "today": "Open eviction defense.",
+      "today_path": "/eviction-defense",
+      "backed_by": [
+        "eviction_defense",
+        "eviction_timeline"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p06.eviction",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "complaint_wizard",
+      "name": "Complaint wizard",
+      "purpose": "Find the right agency and prepare a housing complaint step by step.",
+      "group": "act",
+      "status": "partial",
+      "level": "L1",
+      "engine": "action",
+      "today": "Read how complaints work.",
+      "today_path": "/complaints",
+      "backed_by": [
+        "complaints"
+      ],
+      "promised_on": [
+        "/complaints",
+        "/services",
+        "/donate"
+      ],
+      "note": "The step-by-step wizard flow works through the API (start, answer, finish \u2014 drafts save to the tenant's vault; anonymous visitors get the complaint text plus filing instructions). A click-through page is still being built.",
+      "queue_ref": "",
+      "slot": "p06.complaint",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "case_builder",
+      "name": "Case builder",
+      "purpose": "Pull your records together into one organized case.",
+      "group": "act",
+      "status": "partial",
+      "level": "L1",
+      "engine": "action",
+      "today": "Start from the start page.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "case_builder"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p04.case",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "court_forms",
+      "name": "Court forms",
+      "purpose": "Find and fill the court forms that fit your situation.",
+      "group": "act",
+      "status": "partial",
+      "level": "L1",
+      "engine": "action",
+      "today": "Your local courthouse self-help center can help with forms.",
+      "today_path": "",
+      "backed_by": [
+        "court_forms",
+        "public_forms"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p06.court",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "court_packet",
+      "name": "Court packet builder",
+      "purpose": "Put your records in order, labeled and ready to hand to a court.",
+      "group": "act",
+      "status": "partial",
+      "level": "L1",
+      "engine": "action",
+      "today": "Start from the start page.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "court_packet",
+        "packet_builder"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p06.court",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "court_prep",
+      "name": "Court appearance preparation",
+      "purpose": "Know what happens at a hearing and what to say, including online hearings.",
+      "group": "act",
+      "status": "partial",
+      "level": "L0",
+      "engine": "action",
+      "today": "Start from the start page.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "zoom_court",
+        "zoom_court_prep"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p06.court",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "letters",
+      "name": "Sample letters",
+      "purpose": "Plain sample letters: repair requests, deposit requests, records-preservation requests.",
+      "group": "act",
+      "status": "planned",
+      "level": "L0",
+      "engine": "action",
+      "today": "Write your request in your own words, date it, and keep a copy.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [],
+      "note": "Registered as response_letter_generator but not built.",
+      "queue_ref": "",
+      "slot": "p06.letters",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "deadline_engine",
+      "name": "Deadline calculator for every notice",
+      "purpose": "Turn the date on a notice into the deadlines that follow from it.",
+      "group": "act",
+      "status": "partial",
+      "level": "L1",
+      "engine": "action",
+      "today": "Eviction deadlines can be calculated today in eviction defense.",
+      "today_path": "/eviction-defense",
+      "backed_by": [
+        "eviction_defense"
+      ],
+      "promised_on": [],
+      "note": "Eviction deadlines work. A general rules engine for other notices is planned (proven first on the case side).",
+      "queue_ref": "",
+      "slot": "p06.eviction",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "document_delivery",
+      "name": "Document delivery",
+      "purpose": "Send a document and keep a record that it was sent.",
+      "group": "act",
+      "status": "partial",
+      "level": "L1",
+      "engine": "action",
+      "today": "Send by a method that gives you a receipt, and save the receipt.",
+      "today_path": "",
+      "backed_by": [
+        "document_delivery"
+      ],
+      "promised_on": [
+        "/privacy"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p04.export",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "pdf_tools",
+      "name": "PDF tools",
+      "purpose": "Merge, split, and convert PDFs without setting anything up.",
+      "group": "act",
+      "status": "partial",
+      "level": "L0",
+      "engine": "action",
+      "today": "The tool exists inside Semptify. A stand-alone version is being built.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "pdf_tools"
+      ],
+      "promised_on": [
+        "/tools",
+        "/services"
+      ],
+      "note": "Pages say no setup is needed, but the button leads to the general start page.",
+      "queue_ref": "",
+      "slot": "p04.utilities",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "document_converter",
+      "name": "Document converter",
+      "purpose": "Change documents between PDF, Word, web page, and text.",
+      "group": "act",
+      "status": "partial",
+      "level": "L0",
+      "engine": "action",
+      "today": "The tool exists inside Semptify. A stand-alone version is being built.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "document_converter"
+      ],
+      "promised_on": [
+        "/tools",
+        "/services"
+      ],
+      "note": "Same as PDF tools: the button leads to the general start page.",
+      "queue_ref": "",
+      "slot": "p04.utilities",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "public_forms",
+      "name": "Public forms library",
+      "purpose": "Housing forms and templates to download or fill.",
+      "group": "act",
+      "status": "partial",
+      "level": "L0",
+      "engine": "action",
+      "today": "The library exists inside Semptify. A browsable public version is being built.",
+      "today_path": "/preamble",
+      "backed_by": [
+        "public_forms"
+      ],
+      "promised_on": [
+        "/tools",
+        "/services"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p04.utilities",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "mobile_app",
+      "name": "Semptify on your phone",
+      "purpose": "A phone version built for one hand and a small screen.",
+      "group": "act",
+      "status": "partial",
+      "level": "L1",
+      "engine": "page",
+      "today": "semptify.org works in your phone's browser \u2014 see what works today.",
+      "today_path": "/phone",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Semptify Go (the phone app) is a separate earlier build. A dedicated phone toolset is planned; /phone lists what works in a mobile browser now.",
+      "queue_ref": "",
+      "slot": "",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "tenant_union_finder",
+      "name": "Find a tenant group near you",
+      "purpose": "Find a local tenants union or tenant organization.",
+      "group": "together",
+      "status": "planned",
+      "level": "L0",
+      "engine": "help",
+      "today": "Dial 211 and ask for tenant organizations in your area.",
+      "today_path": "tel:211",
+      "backed_by": [
+        "campaign"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Every listing must be reviewed and approved before it appears (listing rules).",
+      "queue_ref": "",
+      "slot": "p05.finder",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "start_a_group",
+      "name": "Start a tenant group",
+      "purpose": "A plain guide to forming a tenant group: structure, outreach, funding, limits.",
+      "group": "together",
+      "status": "planned",
+      "level": "L0",
+      "engine": "content",
+      "today": "Read the outline on the advocacy page.",
+      "today_path": "/advocacy",
+      "backed_by": [],
+      "promised_on": [
+        "/advocacy",
+        "/services",
+        "/donate"
+      ],
+      "note": "The advocacy page lists the topics. The guide itself is not written yet.",
+      "queue_ref": "",
+      "slot": "p05.start",
+      "wing": "advocates",
+      "source": "toolbox"
+    },
+    {
+      "id": "reach_legislators",
+      "name": "Reach your legislators",
+      "purpose": "Find who represents you and how to contact them through official channels.",
+      "group": "together",
+      "status": "live",
+      "level": "L0",
+      "engine": "civic",
+      "today": "Open the official lookup links.",
+      "today_path": "/reach-legislators",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Links go only to .gov pages run by the legislatures themselves.",
+      "queue_ref": "",
+      "slot": "p06.legislators",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "tell_your_story",
+      "name": "Tell your story",
+      "purpose": "Share what happened, anonymously, to inform public policy.",
+      "group": "together",
+      "status": "live",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Tell your story.",
+      "today_path": "/tell-your-story",
+      "backed_by": [
+        "public_forms"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Anonymous stories publish after a moderation pass that removes personal details.",
+      "queue_ref": "",
+      "slot": "p06.story",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "your_voice",
+      "name": "Your Voice",
+      "purpose": "Read the housing bill as it is written and ask or weigh in anonymously.",
+      "group": "together",
+      "status": "live",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Open Your Voice.",
+      "today_path": "/your-voice",
+      "backed_by": [
+        "public_forms"
+      ],
+      "promised_on": [
+        "/",
+        "/hello"
+      ],
+      "note": "Answers post through the elevation-gated review lane at /admin/public-voice.",
+      "queue_ref": "",
+      "slot": "wing.bill",
+      "wing": "bill",
+      "source": "toolbox"
+    },
+    {
+      "id": "housing_bill",
+      "name": "The Minnesota housing bill",
+      "purpose": "A rent assurance and deposit protection bill, written in public.",
+      "group": "together",
+      "status": "live",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Read the bill section.",
+      "today_path": "/bill",
+      "backed_by": [],
+      "promised_on": [
+        "/"
+      ],
+      "note": "/bill is a registered portal page that 301-redirects to the bill microsite at semptify.org/bill \u2014 the link is live (verified 2026-11-14), not a dead route.",
+      "queue_ref": "",
+      "slot": "wing.bill",
+      "wing": "bill",
+      "source": "toolbox"
+    },
+    {
+      "id": "tool_requests",
+      "name": "Ask for a tool",
+      "purpose": "Tell us what you need. Requests and answers are public.",
+      "group": "together",
+      "status": "live",
+      "level": "L0",
+      "engine": "trust",
+      "today": "Send a tool request.",
+      "today_path": "/tool-requests",
+      "backed_by": [
+        "public_forms"
+      ],
+      "promised_on": [
+        "/",
+        "/hello"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "shared.requests",
+      "wing": "shared",
+      "source": "toolbox"
+    },
+    {
+      "id": "share_with_legal_aid",
+      "name": "Share my record with legal aid",
+      "purpose": "Let a legal aid office or attorney see your record, with your consent, and take it back any time.",
+      "group": "helpers",
+      "status": "partial",
+      "level": "L2",
+      "engine": "help",
+      "today": "Download your records and bring them to your appointment.",
+      "today_path": "",
+      "backed_by": [
+        "legal_share"
+      ],
+      "promised_on": [],
+      "note": "Built on a branch that is waiting for review.",
+      "queue_ref": "feat/legal-share-portal",
+      "slot": "p04.export",
+      "wing": "legal",
+      "source": "toolbox"
+    },
+    {
+      "id": "advocate_portal",
+      "name": "Advocate tools",
+      "purpose": "Help tenants with their consent: shared records, referrals, coordination.",
+      "group": "helpers",
+      "status": "planned",
+      "level": "L2",
+      "engine": "help",
+      "today": "Advocates can help a tenant use Semptify side by side.",
+      "today_path": "",
+      "backed_by": [
+        "advocate"
+      ],
+      "promised_on": [
+        "/advocacy",
+        "/services"
+      ],
+      "note": "Advocate and legal roles were removed from this app on purpose. They will come back as a separate add-on.",
+      "queue_ref": "",
+      "slot": "wing.advocates",
+      "wing": "advocates",
+      "source": "toolbox"
+    },
+    {
+      "id": "legal_portal",
+      "name": "Legal professional tools",
+      "purpose": "Matter files, filing preparation, and exhibits for attorneys working with tenants.",
+      "group": "helpers",
+      "status": "planned",
+      "level": "L2",
+      "engine": "help",
+      "today": "Attorneys can receive a tenant's downloaded record directly.",
+      "today_path": "",
+      "backed_by": [
+        "legal",
+        "legal_filing"
+      ],
+      "promised_on": [
+        "/legal-research",
+        "/services"
+      ],
+      "note": "Same as advocate tools: will return as a separate add-on.",
+      "queue_ref": "",
+      "slot": "wing.legal",
+      "wing": "legal",
+      "source": "toolbox"
+    },
+    {
+      "id": "agency_connect",
+      "name": "Agencies connect",
+      "purpose": "A way for housing agencies to receive referrals and share public information.",
+      "group": "helpers",
+      "status": "planned",
+      "level": "L2",
+      "engine": "help",
+      "today": "Agencies can write to the partnerships address.",
+      "today_path": "/contact",
+      "backed_by": [],
+      "promised_on": [
+        "/services"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "wing.advocates",
+      "wing": "advocates",
+      "source": "toolbox"
+    },
+    {
+      "id": "partnerships",
+      "name": "Advocacy partnerships",
+      "purpose": "Organizations working with Semptify to serve tenants.",
+      "group": "helpers",
+      "status": "planned",
+      "level": "L2",
+      "engine": "help",
+      "today": "Write to the partnerships address.",
+      "today_path": "/contact",
+      "backed_by": [],
+      "promised_on": [
+        "/advocacy",
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "wing.advocates",
+      "wing": "advocates",
+      "source": "toolbox"
+    },
+    {
+      "id": "landlord_research",
+      "name": "Research landlords from public records",
+      "purpose": "Court filings and property records about a landlord, from official public sources.",
+      "group": "research",
+      "status": "partial",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Court records are public through the court's own website.",
+      "today_path": "",
+      "backed_by": [
+        "legal_intel",
+        "crawler",
+        "external_mappings"
+      ],
+      "promised_on": [
+        "/legal-research",
+        "/services"
+      ],
+      "note": "Research tools exist for internal use only. A public version must use sanctioned public sources and show combined patterns and totals \u2014 never a named person or address.",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "toolbox"
+    },
+    {
+      "id": "litigation_intelligence",
+      "name": "Housing court patterns",
+      "purpose": "Patterns across housing court cases.",
+      "group": "research",
+      "status": "partial",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Not available to the public yet.",
+      "today_path": "",
+      "backed_by": [
+        "litigation_intelligence"
+      ],
+      "promised_on": [
+        "/donate",
+        "/legal-research"
+      ],
+      "note": "The internal tools are built but switched off while the public shape is decided. Anything public would show combined totals across cases only \u2014 never a named party.",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "toolbox"
+    },
+    {
+      "id": "housing_accountability",
+      "name": "Housing accountability",
+      "purpose": "Find repeated patterns in housing conduct, such as repeated charges.",
+      "group": "research",
+      "status": "partial",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Not available to the public yet.",
+      "today_path": "",
+      "backed_by": [
+        "housing_accountability",
+        "accountability_ledger"
+      ],
+      "promised_on": [],
+      "note": "Internal tools exist. A public version would show combined totals only \u2014 never a named person or address.",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "toolbox"
+    },
+    {
+      "id": "fraud_exposure",
+      "name": "Pattern documentation",
+      "purpose": "Document repeated problem patterns found in housing records.",
+      "group": "research",
+      "status": "partial",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Not available to the public yet.",
+      "today_path": "",
+      "backed_by": [
+        "fraud_exposure"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Internal tools exist. A public version would show documented patterns in combined form \u2014 not accusations about a named party.",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "toolbox"
+    },
+    {
+      "id": "public_records_suite",
+      "name": "Public records suite",
+      "purpose": "Organize public-record findings about housing conduct.",
+      "group": "research",
+      "status": "partial",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Not available to the public yet.",
+      "today_path": "",
+      "backed_by": [
+        "accountability_ledger"
+      ],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "The donate page called this the Public Exposure Suite \u2014 renamed to calmer wording on 2026-11-07. The backing module was corrected 2026-11-13 \u2014 it had pointed at the press-release generator; the organizer behind this entry is the accountability ledger. Public outputs are combined patterns and totals only.",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "toolbox"
+    },
+    {
+      "id": "researcher_data",
+      "name": "Research data access",
+      "purpose": "Aggregate, anonymous datasets for researchers. No personal data.",
+      "group": "research",
+      "status": "vision",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Researchers can write to us.",
+      "today_path": "/contact",
+      "backed_by": [],
+      "promised_on": [
+        "/services",
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "toolbox"
+    },
+    {
+      "id": "policy_reporting",
+      "name": "Policy impact reporting",
+      "purpose": "Court data across cities, turned into public reports for lawmakers.",
+      "group": "research",
+      "status": "vision",
+      "level": "L4",
+      "engine": "civic",
+      "today": "Read the Minnesota housing bill draft.",
+      "today_path": "/your-voice",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "A numbers-behind-the-bill research page is planned. The earlier /bill/research link pointed at a page that does not exist \u2014 corrected 2026-11-07.",
+      "queue_ref": "",
+      "slot": "wing.classroom",
+      "wing": "classroom",
+      "source": "toolbox"
+    },
+    {
+      "id": "legal_aid_integration",
+      "name": "Legal aid system connection",
+      "purpose": "Hand a tenant's record to a legal aid office's own case system, with consent.",
+      "group": "research",
+      "status": "vision",
+      "level": "L2",
+      "engine": "help",
+      "today": "Download your records and bring them to legal aid.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p04.export",
+      "wing": "legal",
+      "source": "toolbox"
+    },
+    {
+      "id": "open_source",
+      "name": "Open source code",
+      "purpose": "All of Semptify's code is public to read, check, and build on.",
+      "group": "builders",
+      "status": "live",
+      "level": "L3",
+      "engine": "trust",
+      "today": "Read the code on GitHub.",
+      "today_path": "https://github.com/1semptify-arch/Semptify",
+      "backed_by": [],
+      "promised_on": [
+        "/",
+        "/donate",
+        "/hello",
+        "/developers"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "wing.developers",
+      "wing": "developers",
+      "source": "toolbox"
+    },
+    {
+      "id": "api_docs",
+      "name": "API documentation",
+      "purpose": "Public documentation of every Semptify endpoint anyone can call.",
+      "group": "builders",
+      "status": "live",
+      "level": "L3",
+      "engine": "trust",
+      "today": "Browse the public API documentation.",
+      "today_path": "/api/docs",
+      "backed_by": [],
+      "promised_on": [
+        "/developers"
+      ],
+      "note": "Turned on 2026-11-07 (Brad's 2026-11-02 decision). /api/docs, /api/redoc, and /api/openapi.json are public; the schema is generated only from endpoints the storage middleware lets through without a session, so auth-required endpoints are not listed.",
+      "queue_ref": "",
+      "slot": "wing.developers",
+      "wing": "developers",
+      "source": "toolbox"
+    },
+    {
+      "id": "external_sdk",
+      "name": "Developer kit (SDK)",
+      "purpose": "A kit for building tools that work with Semptify.",
+      "group": "builders",
+      "status": "partial",
+      "level": "L3",
+      "engine": "trust",
+      "today": "Read the SDK guide in the repository.",
+      "today_path": "https://github.com/1semptify-arch/Semptify/blob/main/docs/SDK_GUIDE.md",
+      "backed_by": [],
+      "promised_on": [
+        "/developers",
+        "/services"
+      ],
+      "note": "The kit lives at app/sdk/ \u2014 module SDK, vault client, and least-privilege external-module clients. Documented in docs/SDK_GUIDE.md; not yet a packaged release.",
+      "queue_ref": "",
+      "slot": "wing.developers",
+      "wing": "developers",
+      "source": "toolbox"
+    },
+    {
+      "id": "module_marketplace",
+      "name": "Module marketplace",
+      "purpose": "A shared place for community-built modules.",
+      "group": "builders",
+      "status": "vision",
+      "level": "L3",
+      "engine": "trust",
+      "today": "Contributions go through GitHub.",
+      "today_path": "https://github.com/1semptify-arch/Semptify",
+      "backed_by": [],
+      "promised_on": [
+        "/developers"
+      ],
+      "note": "The plugin-loading machinery (app/sdk/plugin_manager.py) and the Forge lifecycle exist; a shared catalog of community modules is a long-term goal.",
+      "queue_ref": "",
+      "slot": "wing.developers",
+      "wing": "developers",
+      "source": "toolbox"
+    },
+    {
+      "id": "self_host_kit",
+      "name": "Run it yourself",
+      "purpose": "A packaged version an advocate or tenant can run on their own computer.",
+      "group": "builders",
+      "status": "partial",
+      "level": "L3",
+      "engine": "record",
+      "today": "Follow the run-it-yourself guide in the repository.",
+      "today_path": "https://github.com/1semptify-arch/Semptify/blob/main/docs/SELF_HOST.md",
+      "backed_by": [],
+      "promised_on": [],
+      "note": "docs/SELF_HOST.md covers open mode, enforced mode (your own OAuth apps), and Docker. A packaged appliance remains the long-term goal.",
+      "queue_ref": "",
+      "slot": "wing.developers",
+      "wing": "developers",
+      "source": "toolbox"
+    },
+    {
+      "id": "donations",
+      "name": "Donations",
+      "purpose": "Support the work through GitHub Sponsors, one time or monthly.",
+      "group": "support",
+      "status": "live",
+      "level": "L0",
+      "engine": "trust",
+      "today": "See how funding works.",
+      "today_path": "/donate",
+      "backed_by": [],
+      "promised_on": [
+        "/",
+        "/donate",
+        "/hello",
+        "/your-voice"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "wing.supporters",
+      "wing": "supporters",
+      "source": "toolbox"
+    },
+    {
+      "id": "volunteer",
+      "name": "Volunteer and contribute",
+      "purpose": "Ways to give time: code, review, writing, translation.",
+      "group": "support",
+      "status": "live",
+      "level": "L0",
+      "engine": "trust",
+      "today": "See the ways to give time.",
+      "today_path": "/volunteer",
+      "backed_by": [],
+      "promised_on": [
+        "/donate",
+        "/developers",
+        "/your-voice"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "wing.supporters",
+      "wing": "supporters",
+      "source": "toolbox"
+    },
+    {
+      "id": "feedback",
+      "name": "Feedback",
+      "purpose": "Tell us what works, what doesn't, and what blocks you.",
+      "group": "support",
+      "status": "live",
+      "level": "L0",
+      "engine": "trust",
+      "today": "Send feedback.",
+      "today_path": "/feedback",
+      "backed_by": [],
+      "promised_on": [
+        "/contact",
+        "/accessibility"
+      ],
+      "note": "",
+      "queue_ref": "",
+      "slot": "shared.contact",
+      "wing": "shared",
+      "source": "toolbox"
+    },
+    {
+      "id": "contact_mailboxes",
+      "name": "Contact addresses",
+      "purpose": "Separate addresses for general, technical, legal, privacy, partnership, and press questions.",
+      "group": "support",
+      "status": "partial",
+      "level": "L0",
+      "engine": "trust",
+      "today": "Use the feedback form, which is confirmed working.",
+      "today_path": "/feedback",
+      "backed_by": [],
+      "promised_on": [
+        "/contact",
+        "/help",
+        "/privacy",
+        "/terms",
+        "/disclaimer"
+      ],
+      "note": "Nine distinct addresses appear across public pages (hello, tech, legal, privacy, partnerships, press, support, brad, admin) \u2014 the contact page shows six of them. Cloudflare Email Routing has literal rules for most, but partnerships@ and press@ deliver only via the catch-all forward \u2014 they silently break if the catch-all is ever disabled (literal rules still needed, 2026-11-14).",
+      "queue_ref": "",
+      "slot": "shared.contact",
+      "wing": "shared",
+      "source": "toolbox"
+    },
+    {
+      "id": "front_information",
+      "name": "Information front page",
+      "purpose": "The door into knowing your rights \u2014 what the library, guides, and state pages hold and where to start.",
+      "group": "know",
+      "status": "live",
+      "level": "L0",
+      "engine": "page",
+      "today": "Open the Information front page.",
+      "today_path": "/path/information",
+      "backed_by": [
+        "portal"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p01.front",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "front_research",
+      "name": "Research front page",
+      "purpose": "The door into going deeper \u2014 situation research, a case law reader, and a credit report guide.",
+      "group": "know",
+      "status": "live",
+      "level": "L0",
+      "engine": "page",
+      "today": "Open the Research front page.",
+      "today_path": "/path/research",
+      "backed_by": [
+        "portal"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p02.front",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "front_documentation",
+      "name": "Documentation front page",
+      "purpose": "The door into keeping a record \u2014 the record tools, your vault, dated fingerprints, and what-to-write-down checklists.",
+      "group": "record",
+      "status": "live",
+      "level": "L0",
+      "engine": "page",
+      "today": "Open the Documentation front page.",
+      "today_path": "/path/documentation",
+      "backed_by": [
+        "portal"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p03.front",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "front_organize",
+      "name": "Organize front page",
+      "purpose": "The door into turning a pile into one record \u2014 timeline, document center, case builder, exports, and stand-alone utilities.",
+      "group": "record",
+      "status": "live",
+      "level": "L0",
+      "engine": "page",
+      "today": "Open the Organize front page.",
+      "today_path": "/path/organize",
+      "backed_by": [
+        "portal"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p04.front",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "front_collaborate",
+      "name": "Collaborate front page",
+      "purpose": "The door into finding others \u2014 find a tenant group, start one, or use the group toolkit.",
+      "group": "together",
+      "status": "live",
+      "level": "L0",
+      "engine": "page",
+      "today": "Open the Collaborate front page.",
+      "today_path": "/path/collaborate",
+      "backed_by": [
+        "portal"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p05.front",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "front_be_heard",
+      "name": "Be heard front page",
+      "purpose": "The door into making it count \u2014 complaints, eviction defense, court prep, letters, legislators, and your story.",
+      "group": "act",
+      "status": "live",
+      "level": "L0",
+      "engine": "page",
+      "today": "Open the Be heard front page.",
+      "today_path": "/path/be-heard",
+      "backed_by": [
+        "portal"
+      ],
+      "promised_on": [],
+      "note": "",
+      "queue_ref": "",
+      "slot": "p06.front",
+      "wing": "renters",
+      "source": "toolbox"
+    },
+    {
+      "id": "group_toolkit",
+      "name": "Tenant group toolkit",
+      "purpose": "Printable meeting notes, shared calendar templates, sign-in sheets, and structure guidance for tenant groups.",
+      "group": "together",
+      "status": "vision",
+      "level": "L0",
+      "engine": "content",
+      "today": "No public toolkit exists today; the collaborate step explains the direction and routes to outside help.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Added from the donate-page tenant union organizing tools promise because no toolbox entry backed slot p05.kit.",
+      "queue_ref": "",
+      "slot": "p05.kit",
+      "wing": "advocates",
+      "source": "donate"
+    },
+    {
+      "id": "national_housing_court_data",
+      "name": "National housing court data aggregation",
+      "purpose": "Combine public housing-court records into national, aggregate public data without personal details.",
+      "group": "research",
+      "status": "vision",
+      "level": "L4",
+      "engine": "civic",
+      "today": "No national aggregation exists today; current research work is narrower and honestly labeled.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Added from the donate-page Phase 4 roadmap.",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "donate"
+    },
+    {
+      "id": "multi_city_pattern_analysis",
+      "name": "Multi-city eviction pattern analysis",
+      "purpose": "Compare aggregate eviction patterns across cities using public records and published methods.",
+      "group": "research",
+      "status": "vision",
+      "level": "L4",
+      "engine": "civic",
+      "today": "No multi-city analysis is public today.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Added from the donate-page Phase 4 roadmap.",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "donate"
+    },
+    {
+      "id": "academic_research_partnerships",
+      "name": "Academic research partnerships",
+      "purpose": "Work with academic researchers using aggregate public data and documented methods, never personal tenant data.",
+      "group": "research",
+      "status": "vision",
+      "level": "L4",
+      "engine": "civic",
+      "today": "No formal academic partnership program exists today.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [
+        "/donate"
+      ],
+      "note": "Added from the donate-page Phase 4 roadmap.",
+      "queue_ref": "",
+      "slot": "wing.research",
+      "wing": "research",
+      "source": "donate"
+    }
+  ]
+}

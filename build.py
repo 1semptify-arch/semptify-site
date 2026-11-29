@@ -331,6 +331,13 @@ def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], 
     else:
         onward = '<p><a class="app-link" href="/help/">Go to help</a></p>'
     note = f'<p><strong>Honesty note:</strong> {esc(entry["note"])}</p>' if entry.get("note") else ""
+    valid_wings = {"renters", "providers", "advocates", "legal", "researchers", "classroom", "developers", "supporters"}
+    if wing in valid_wings:
+        audience = f'<a href="/for/{esc(wing)}/">{esc(wing.replace("-", " ").title())}</a>'
+    elif entry.get("wing") == "bill":
+        audience = '<a href="/bill/">The Minnesota housing bill</a>'
+    else:
+        audience = "Shared across audiences"
     return f'''
 <section>
   <h2>Status in plain words</h2>
@@ -339,7 +346,7 @@ def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], 
     <dt>Promise</dt><dd>{esc(entry.get("purpose"))}</dd>
     <dt>What exists today</dt><dd>{esc(entry.get("today"))}</dd>
     <dt>Pillar</dt><dd>{pillar_link or "Shared across the path"}</dd>
-    <dt>Audience</dt><dd><a href="/for/{esc(wing)}/">{esc(wing.replace("-", " ").title())}</a></dd>
+    <dt>Audience</dt><dd>{audience}</dd>
     <dt>Slot</dt><dd><span class="slot-id">{esc(slot or "not assigned")}</span></dd>
     <dt>Data level</dt><dd>{esc(entry.get("level"))}</dd>
   </dl>

@@ -66,7 +66,7 @@ def url_output_path(dist: Path, url: str) -> Path:
     clean = urlsplit(url).path
     if clean == "/":
         return dist / "index.html"
-    if clean.endswith(".html"):
+    if clean.endswith(".html") or Path(clean).suffix:
         return dist / clean.lstrip("/")
     return dist / clean.strip("/") / "index.html"
 
