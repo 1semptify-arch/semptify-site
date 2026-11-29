@@ -102,6 +102,7 @@ def run(root: Path, dist: Path) -> dict:
     citation_hosts: set[str] = set()
     external_urls: set[str] = set()
     law_pages = 0
+    glossary_terms = 0
     for path in html_files(dist):
         url = dist_url(dist, path)
         if not (url.startswith("/library/") or url == "/library/" or url.startswith("/help/") or url == "/help/"):
@@ -129,6 +130,16 @@ def run(root: Path, dist: Path) -> dict:
             law_pages += 1
             if 'class="cite"' not in text and HONEST_NO_SOURCE not in text:
                 failures.append(f"{url}: law page has neither a linked official citation nor the honest no-source line")
+        if url == "/library/glossary/":
+            blocks = re.findall(r'<article class="glossary-term".*?</article>', text, flags=re.S)
+            glossary_terms = len(blocks)
+            if not blocks:
+                failures.append(f"{url}: glossary has no term entries")
+            for block in blocks:
+                term_match = re.search(r"<h3>(.*?)</h3>", block, flags=re.S)
+                term = re.sub(r"<[^>]+>", "", term_match.group(1)).strip() if term_match else "(unknown term)"
+                if not re.search(r'<p class="term-source">Source:\s*defined from\s*<a\b', block):
+                    failures.append(f"{url}: glossary term has no source: {term}")
         without_allowed_sentence = text.replace(STATES_SENTENCE, "", 1) if url == "/library/law/states/" else text
         if re.search(r"\b(?:50\s+states|all\s+states)\b", without_allowed_sentence, flags=re.I):
             failures.append(f"{url}: unsupported numeric state-coverage claim")
@@ -143,6 +154,6 @@ def run(root: Path, dist: Path) -> dict:
     report = (
         f"gate 6 sources: {metadata_checked} library/help content pages checked, "
         f"{external_count} external anchors checked against allowlist, "
-        f"{law_pages} law pages checked, {len(citation_hosts)} citation hosts, {external_note}"
+        f"{law_pages} law pages checked, {glossary_terms} glossary terms checked, {len(citation_hosts)} citation hosts, {external_note}"
     )
     return {"ok": not failures, "failures": failures, "report": report}

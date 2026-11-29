@@ -8,7 +8,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-from library_editorial import GROUP_A_GUIDES
+from library_editorial import GROUP_A_GUIDES, GLOSSARY_TERMS
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
@@ -335,10 +335,58 @@ def generate_howto() -> None:
         write_content(f"library/how-to/{guide['id']}.html", howto_app_page(guide, source_updated))
 
 
+def glossary_anchor(term: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", term.lower()).strip("-")
+
+
+def glossary_page() -> str:
+    terms = sorted(GLOSSARY_TERMS, key=lambda item: item[0].lower())
+    letters = sorted({term[0][0].upper() for term, *_ in terms})
+    nav = " ".join(f'<a href="#letter-{esc(letter.lower())}">{esc(letter)}</a>' for letter in letters)
+    parts = [
+        front_matter(
+            "Glossary",
+            f"{len(terms)} plain-language housing and record-keeping terms, each with its source.",
+            "library/glossary",
+            "/library/how-to/|Next: read the how-to guides",
+            "Written from this site's law, situation, and how-to pages; no unsourced terms added",
+            "beta",
+            "kicker: Glossary\nstatus: beta\n",
+        )
+    ]
+    parts.append("<section>")
+    parts.append("  <h2>A to Z</h2>")
+    parts.append(f'  <p class="glossary-alpha">{nav}</p>')
+    parts.append("</section>")
+    current_letter = ""
+    for term, definition, href, label in terms:
+        letter = term[0].upper()
+        if letter != current_letter:
+            if current_letter:
+                parts.append("</section>")
+            current_letter = letter
+            parts.append(f'<section class="glossary-letter" id="letter-{esc(letter.lower())}">')
+            parts.append(f"  <h2>{esc(letter)}</h2>")
+        anchor = glossary_anchor(term)
+        parts.append(f'  <article class="glossary-term" id="{esc(anchor)}">')
+        parts.append(f"    <h3>{esc(term)}</h3>")
+        parts.append(f"    <p>{esc(definition)}</p>")
+        parts.append(f'    <p class="term-source">Source: defined from <a href="{esc(href)}">{esc(label)}</a>.</p>')
+        parts.append("  </article>")
+    if terms:
+        parts.append("</section>")
+    return "\n".join(parts) + "\n"
+
+
+def generate_glossary() -> None:
+    write_content("library/glossary/index.html", glossary_page())
+
+
 def main() -> int:
     generate_situations()
     generate_howto()
-    print("generated situation and how-to pages")
+    generate_glossary()
+    print("generated situation, how-to, and glossary pages")
     return 0
 
 
