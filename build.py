@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import importlib.util
 import json
 import re
@@ -549,9 +550,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build the Semptify static information site")
     parser.add_argument("--check", action="store_true", help="run gates against dist/")
     parser.add_argument("--serve", action="store_true", help="serve dist/ on 127.0.0.1:8810")
-    parser.add_argument("--external", action="store_true", help="allow external HEAD checks in the links gate")
+    parser.add_argument("--external", action="store_true", help="with --check, GET/HEAD-check allowlisted official links")
     args = parser.parse_args()
     if args.check:
+        if args.external:
+            os.environ["SEMPTIFY_EXTERNAL_CHECK"] = "1"
+        else:
+            os.environ.pop("SEMPTIFY_EXTERNAL_CHECK", None)
         return run_check()
     if args.serve:
         return serve()
