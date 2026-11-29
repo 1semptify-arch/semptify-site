@@ -1571,6 +1571,26 @@
       "slot": "p01.states",
       "wing": "renters",
       "source": "site"
+    },
+    {
+      "id": "glossary",
+      "name": "Housing glossary",
+      "purpose": "Plain-language definitions for the housing, legal-information, and record-keeping terms used on the public site.",
+      "group": "information",
+      "status": "live",
+      "level": "L0",
+      "engine": "content",
+      "today": "The public glossary is live in beta review status with a source shown for every term.",
+      "today_path": "",
+      "backed_by": [],
+      "promised_on": [
+        "/library/glossary/"
+      ],
+      "note": "Added because the frozen register had no p01.glossary row even though the site plan promised a glossary. Live means the static glossary page exists; definitions remain beta until legal review.",
+      "queue_ref": "",
+      "slot": "p01.glossary",
+      "wing": "renters",
+      "source": "site"
     }
   ]
 }

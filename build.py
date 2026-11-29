@@ -151,7 +151,7 @@ def primary_nav_html(page: dict) -> str:
     parts = []
     for href, label, key in PRIMARY_NAV:
         current = ""
-        if section == key or (key == "about" and section in {"about", "policy", "contact"}) or (key == "support" and section == "support"):
+        if section == key or section.startswith(key + "/") or (key == "about" and section in {"about", "policy", "contact"}) or (key == "support" and section == "support"):
             current = ' aria-current="page"'
         elif key == "help" and section == "help":
             current = ' aria-current="page"'
@@ -172,6 +172,11 @@ def breadcrumb_html(page: dict) -> str:
         parent_label = {"path": "The path", "for": "Who it is for", "toolbox": "Toolbox", "library": "Library", "help": "Help", "search": "Search"}.get(parts[0])
         if parent_label:
             pieces.append(f'<a href="/{parts[0]}/">{esc(parent_label)}</a>')
+    if parts and parts[0] == "library" and len(parts) > 2:
+        section_labels = {"law": "Law library", "situations": "Situation guides", "how-to": "How-to guides", "glossary": "Glossary"}
+        section_label = section_labels.get(parts[1])
+        if section_label:
+            pieces.append(f'<a href="/library/{parts[1]}/">{esc(section_label)}</a>')
     pieces.append(f'<span aria-current="page">{esc(title)}</span></nav>')
     return "".join(pieces)
 
@@ -233,8 +238,8 @@ def contextbar_html(page: dict, site: dict, pillars: list[dict], promises: list[
         inline.extend(['<a href="/promises/">Promises</a>', '<a href="/privacy/">Privacy</a>', '<a href="/contact/">Contact</a>'])
     elif section == "help":
         inline.extend(['<a href="/path/information/">Know your rights</a>', '<a href="/library/">Library</a>'])
-    elif section == "library":
-        inline.extend(['<a href="/library/law/">Law library</a>', '<a href="/library/law/states/">State coverage</a>', '<a href="/help/">Get help now</a>'])
+    elif section == "library" or section.startswith("library/"):
+        inline.extend(['<a href="/library/law/">Law library</a>', '<a href="/library/situations/">Situations</a>', '<a href="/library/how-to/">How-to guides</a>'])
         overflow = details_nav("Library sections", [
             ("/library/law/", "Law library", page["url"] == "/library/law/"),
             ("/library/law/states/", "State coverage", page["url"] == "/library/law/states/"),
@@ -342,6 +347,14 @@ def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], 
     else:
         onward = '<p><a class="app-link" href="/help/">Go to help</a></p>'
     note = f'<p><strong>Honesty note:</strong> {esc(entry["note"])}</p>' if entry.get("note") else ""
+    site_read_links = {
+        "glossary": ("/library/glossary/", "Read it here"),
+        "situation_guides": ("/library/situations/", "Read it on this site"),
+    }
+    site_read = ""
+    if entry_id in site_read_links:
+        href, label = site_read_links[entry_id]
+        site_read = f'<p><a class="secondary-link" href="{esc(href)}">{esc(label)}</a></p>'
     valid_wings = {"renters", "providers", "advocates", "legal", "researchers", "classroom", "developers", "supporters"}
     if wing in valid_wings:
         audience = f'<a href="/for/{esc(wing)}/">{esc(wing.replace("-", " ").title())}</a>'
@@ -367,6 +380,7 @@ def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], 
   <h2>What is promised</h2>
   <p>Semptify promises to build or maintain this capability within the limits shown above. This register page is the standing public record of that promise.</p>
   {onward}
+  {site_read}
 </section>
 '''
 
