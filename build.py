@@ -169,7 +169,7 @@ def breadcrumb_html(page: dict) -> str:
     pieces = ['<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a>']
     parts = [p for p in url.strip("/").split("/") if p]
     if len(parts) > 1:
-        parent_label = {"path": "The path", "for": "Who it is for", "toolbox": "Toolbox"}.get(parts[0])
+        parent_label = {"path": "The path", "for": "Who it is for", "toolbox": "Toolbox", "library": "Library", "help": "Help", "search": "Search"}.get(parts[0])
         if parent_label:
             pieces.append(f'<a href="/{parts[0]}/">{esc(parent_label)}</a>')
     pieces.append(f'<span aria-current="page">{esc(title)}</span></nav>')
@@ -234,7 +234,15 @@ def contextbar_html(page: dict, site: dict, pillars: list[dict], promises: list[
     elif section == "help":
         inline.extend(['<a href="/path/information/">Know your rights</a>', '<a href="/library/">Library</a>'])
     elif section == "library":
-        inline.extend(['<a href="/help/">Get help now</a>', '<a href="/path/information/">Information</a>'])
+        inline.extend(['<a href="/library/law/">Law library</a>', '<a href="/library/law/states/">State coverage</a>', '<a href="/help/">Get help now</a>'])
+        overflow = details_nav("Library sections", [
+            ("/library/law/", "Law library", page["url"] == "/library/law/"),
+            ("/library/law/states/", "State coverage", page["url"] == "/library/law/states/"),
+            ("/library/situations/", "Situation guides", page["url"] == "/library/situations/"),
+            ("/library/how-to/", "How-to guides", page["url"] == "/library/how-to/"),
+            ("/library/glossary/", "Glossary", page["url"] == "/library/glossary/"),
+            ("/search/", "Search", page["url"] == "/search/"),
+        ])
     elif section == "support":
         inline.extend(['<a href="/about/">About</a>', '<a href="/volunteer/">Volunteer</a>', '<a href="/contact/">Contact</a>'])
     inline = inline[:3]
