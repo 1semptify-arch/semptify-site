@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} — Semptify</title>
+<meta name="description" content="{{description}}">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/nav.js" defer></script>
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="header-line">
+    <a class="wordmark" href="/">Semptify</a>
+    <nav class="primary-nav" aria-label="Primary">
+      {{primary_nav}}
+    </nav>
+    <a class="help-action" href="/help/">Get help now</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile primary">
+        {{primary_nav}}
+        <a href="/help/">Get help now</a>
+      </nav>
+    </details>
+  </div>
+</header>
+{{contextbar}}
+<main id="main" tabindex="-1">
+  <article class="page">
+    <header class="page-header">
+      <p class="kicker">{{kicker}}</p>
+      <h1>{{title}}</h1>
+      <p class="lede">{{description}}</p>
+    </header>
+    {{content}}
+  </article>
+  {{next_step}}
+</main>
+<footer class="site-footer">
+  <p>Semptify is an information and tenant-rights organization. This site explains; the separate web app holds the working tools.</p>
+  <nav aria-label="Footer">
+    <a href="/promises/">Promises</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="/accessibility/">Accessibility</a>
+    <a href="/contact/">Contact</a>
+    <a href="/toolbox/">Toolbox</a>
+  </nav>
+</footer>
+</body>
+</html>

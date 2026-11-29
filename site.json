@@ -1,0 +1,34 @@
+{
+  "site_name": "Semptify",
+  "site_url": "https://semptify.org",
+  "app_base": "https://semptify.org/app",
+  "app_base_note": "single constant for all portal links; the app is separate from this information-only site",
+  "portal_paths": {
+    "renters": {"path": "/portal/renters", "todo_confirm": true},
+    "providers": {"path": "/portal/providers", "todo_confirm": true},
+    "advocates": {"path": "/portal/advocates", "todo_confirm": true},
+    "legal": {"path": "/portal/legal", "todo_confirm": true},
+    "researchers": {"path": "/portal/researchers", "todo_confirm": true},
+    "classroom": {"path": "/portal/classroom", "todo_confirm": true},
+    "developers": {"path": "/portal/developers", "todo_confirm": true},
+    "supporters": {"path": "/portal/supporters", "todo_confirm": true}
+  },
+  "pillars": [
+    {"id": "information", "number": "1", "label": "Information"},
+    {"id": "research", "number": "2", "label": "Research"},
+    {"id": "documentation", "number": "3", "label": "Documentation"},
+    {"id": "organize", "number": "4", "label": "Organize"},
+    {"id": "collaborate", "number": "5", "label": "Collaborate"},
+    {"id": "be-heard", "number": "6", "label": "Be Heard"}
+  ],
+  "wings": [
+    {"id": "renters", "label": "Renters", "accent": "#5f7f68", "key_pillars": ["information", "documentation", "be-heard"]},
+    {"id": "providers", "label": "Housing providers", "accent": "#66717d", "key_pillars": ["information", "documentation", "be-heard"]},
+    {"id": "advocates", "label": "Advocates and organizers", "accent": "#4d7250", "key_pillars": ["organize", "collaborate", "be-heard"]},
+    {"id": "legal", "label": "Legal aid and courts", "accent": "#536d8c", "key_pillars": ["research", "documentation", "organize"]},
+    {"id": "researchers", "label": "Researchers", "accent": "#4f748a", "key_pillars": ["information", "research", "be-heard"]},
+    {"id": "classroom", "label": "Classroom", "accent": "#71619a", "key_pillars": ["information", "research", "collaborate"]},
+    {"id": "developers", "label": "Developers", "accent": "#4f555e", "key_pillars": ["documentation", "organize", "collaborate"]},
+    {"id": "supporters", "label": "Supporters", "accent": "#927044", "key_pillars": ["information", "collaborate", "be-heard"]}
+  ]
+}
