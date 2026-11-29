@@ -211,9 +211,7 @@ def generate_situations() -> None:
 
 
 def guide_text(value: object) -> str:
-    text = clean_text(value)
-    text = text.replace("'Attorney Lee' or 'legal aid intake'", "the attorney or legal-aid intake")
-    return text
+    return clean_text(value)
 
 
 def howto_group_a_page(guide: dict) -> str:

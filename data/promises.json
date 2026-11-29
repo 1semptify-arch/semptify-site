@@ -1197,7 +1197,7 @@
       "promised_on": [
         "/developers"
       ],
-      "note": "Turned on 2026-11-07 (Brad's 2026-11-02 decision). /api/docs, /api/redoc, and /api/openapi.json are public; the schema is generated only from endpoints the storage middleware lets through without a session, so auth-required endpoints are not listed.",
+      "note": "Turned on 2026-11-07 (the maintainer's 2026-11-02 decision). /api/docs, /api/redoc, and /api/openapi.json are public; the schema is generated only from endpoints the storage middleware lets through without a session, so auth-required endpoints are not listed.",
       "queue_ref": "",
       "slot": "wing.developers",
       "wing": "developers",
@@ -1346,7 +1346,7 @@
         "/terms",
         "/disclaimer"
       ],
-      "note": "Nine distinct addresses appear across public pages (hello, tech, legal, privacy, partnerships, press, support, brad, admin) — the contact page shows six of them. Cloudflare Email Routing has literal rules for most, but partnerships@ and press@ deliver only via the catch-all forward — they silently break if the catch-all is ever disabled (literal rules still needed, 2026-11-14).",
+      "note": "Nine distinct mailbox local parts appear across public pages, including the six shown on the contact page — the contact page shows six of them. Cloudflare Email Routing has literal rules for most, but partnerships@ and press@ deliver only via the catch-all forward — they silently break if the catch-all is ever disabled (literal rules still needed, 2026-11-14).",
       "queue_ref": "",
       "slot": "shared.contact",
       "wing": "shared",

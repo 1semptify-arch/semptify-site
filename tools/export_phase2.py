@@ -103,6 +103,37 @@ HOWTO_SCHEMA_KEYS = [
     "status",
 ]
 
+HOWTO_GENERALIZATIONS = {
+    "like 'Attorney Lee' or 'legal aid intake.'": "for example, 'attorney' or 'legal aid intake.'",
+}
+
+
+def generalize_howto_text(value: object) -> tuple[object, int]:
+    if isinstance(value, str):
+        count = 0
+        for source, replacement in HOWTO_GENERALIZATIONS.items():
+            occurrences = value.count(source)
+            value = value.replace(source, replacement)
+            count += occurrences
+        return value, count
+    if isinstance(value, list):
+        total = 0
+        items = []
+        for item in value:
+            changed, count = generalize_howto_text(item)
+            items.append(changed)
+            total += count
+        return items, total
+    if isinstance(value, dict):
+        total = 0
+        row = {}
+        for key, item in value.items():
+            changed, count = generalize_howto_text(item)
+            row[key] = changed
+            total += count
+        return row, total
+    return value, 0
+
 
 def normalize_situation(entry_id: str, entry: dict, source: str, dropped: list[dict]) -> dict:
     row = {key: entry.get(key) for key in SITUATION_SCHEMA_KEYS}
@@ -132,17 +163,20 @@ def export_situations() -> tuple[int, list[dict]]:
     return len(entries), dropped
 
 
-def export_howto_app() -> tuple[int, list[dict], list[str]]:
+def export_howto_app() -> tuple[int, list[dict], list[str], int]:
     raw = json.loads(HOWTO_GUIDES.read_text(encoding="utf-8"))
     dropped: list[dict] = []
     skipped: list[str] = []
     entries: list[dict] = []
+    generalized = 0
     for guide in raw.get("guides", []):
         guide_id = str(guide.get("id") or "")
         if not guide_id.startswith("app_") or guide.get("status") != "published":
             skipped.append(guide_id or "(missing id)")
             continue
         row = {key: guide.get(key) for key in HOWTO_SCHEMA_KEYS}
+        row, count = generalize_howto_text(row)
+        generalized += count
         for key in sorted(guide):
             if key not in HOWTO_SCHEMA_KEYS:
                 dropped.append({"id": guide_id, "source": "app/data/howto/guides.json", "field": key})
@@ -155,7 +189,7 @@ def export_howto_app() -> tuple[int, list[dict], list[str]]:
         "entries": entries,
     }
     HOWTO_OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return len(entries), dropped, skipped
+    return len(entries), dropped, skipped, generalized
 
 
 def dropped_lines(title: str, entries_exported: int, dropped: list[dict], skipped: list[str] | None = None) -> list[str]:
@@ -209,7 +243,7 @@ def main() -> int:
     }
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     situation_count, situation_dropped = export_situations()
-    howto_count, howto_dropped, howto_skipped = export_howto_app()
+    howto_count, howto_dropped, howto_skipped, howto_generalized = export_howto_app()
 
     counts = Counter(item["field"] for item in dropped)
     lines = [
@@ -237,6 +271,9 @@ def main() -> int:
         lines.append(f"- {item['id']} ({item['source']}): {item['field']}")
     lines.extend(dropped_lines("Situation export", situation_count, situation_dropped))
     lines.extend(dropped_lines("App how-to export", howto_count, howto_dropped, howto_skipped))
+    lines.append(f"safety generalizations applied: {howto_generalized}")
+    if howto_generalized:
+        lines.append("- app_share_for_review: sample reviewer name generalized to attorney/legal aid intake")
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(
         f"exported {len(entries)} law entries, {situation_count} situations, {howto_count} app how-to guides; "

@@ -328,3 +328,5 @@ fields dropped total: 0
 source entries intentionally skipped: pressure_sequence_complaints_leaders_press, bp_mark_the_draft, bp_answer_a_mark, bp_submit_a_request, bp_sign_the_bill, bp_track_submission, bp_read_the_draft, bp_read_the_margin, bp_weigh_in_on_a_change, bp_record_a_position, bp_test_the_funding_math, bp_send_to_legislator, bp_teach_and_packet, bp_get_housing_help
 dropped field counts:
 dropped fields by entry:
+safety generalizations applied: 1
+- app_share_for_review: sample reviewer name generalized to attorney/legal aid intake
