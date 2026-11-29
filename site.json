@@ -22,7 +22,7 @@
     {"id": "be-heard", "number": "6", "label": "Be Heard"}
   ],
   "wings": [
-    {"id": "renters", "label": "Renters", "accent": "#5f7f68", "key_pillars": ["information", "documentation", "be-heard"]},
+    {"id": "renters", "label": "Renters", "accent": "#597664", "key_pillars": ["information", "documentation", "be-heard"]},
     {"id": "providers", "label": "Housing providers", "accent": "#66717d", "key_pillars": ["information", "documentation", "be-heard"]},
     {"id": "advocates", "label": "Advocates and organizers", "accent": "#4d7250", "key_pillars": ["organize", "collaborate", "be-heard"]},
     {"id": "legal", "label": "Legal aid and courts", "accent": "#536d8c", "key_pillars": ["research", "documentation", "organize"]},

@@ -5,7 +5,7 @@
   --ink: #1e1d1a;
   --muted: #625f58;
   --hairline: #d8d2c6;
-  --accent: #5f7f68;
+  --accent: #597664;
   --accent-ink: #ffffff;
   --focus: #285cc4;
   --live: #2f6f4f;
@@ -21,11 +21,10 @@
     --ink: #ece7dc;
     --muted: #b9b2a5;
     --hairline: #454139;
-    --accent-ink: #10120f;
     --focus: #8db4ff;
   }
 }
-body.wing-renters { --accent: #5f7f68; }
+body.wing-renters { --accent: #597664; }
 body.wing-providers { --accent: #66717d; }
 body.wing-advocates { --accent: #4d7250; }
 body.wing-legal { --accent: #536d8c; }
