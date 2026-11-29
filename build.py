@@ -354,7 +354,7 @@ def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], 
 </section>
 <section>
   <h2>What is promised</h2>
-  <p>{esc(entry.get("purpose"))} This register page is the standing public record of that promise.</p>
+  <p>Semptify promises to build or maintain this capability within the limits shown above. This register page is the standing public record of that promise.</p>
   {onward}
 </section>
 '''
