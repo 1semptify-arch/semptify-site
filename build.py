@@ -17,6 +17,8 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from citations import link_citations
+
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
@@ -435,6 +437,8 @@ def render_page(page: dict, site: dict, pillars: list[dict], promises: list[dict
     content = augment_content(page, site, pillars, promises, app_base)
     content = replace_app_tokens(content, app_base)
     section = meta.get("section", "")
+    if section.startswith("library") or section.startswith("help"):
+        content, _, _ = link_citations(content)
     wing = meta.get("wing", "")
     body_class = f"section-{section}" + (f" wing-{wing}" if wing else "")
     kicker = meta.get("kicker", section.replace("-", " ").title())
