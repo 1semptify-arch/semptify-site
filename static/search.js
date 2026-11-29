@@ -17,17 +17,20 @@
     var title = (entry.title || '').toLowerCase();
     var description = (entry.description || '').toLowerCase();
     var body = (entry.text || '').toLowerCase();
-    var combined = title + ' ' + description + ' ' + body + ' ' + (entry.section || '').toLowerCase();
+    var url = (entry.url || '').toLowerCase();
+    var combined = title + ' ' + description + ' ' + body + ' ' + url + ' ' + (entry.section || '').toLowerCase();
     var titleHits = 0;
     var otherHits = 0;
+    var urlHits = 0;
     for (var i = 0; i < terms.length; i += 1) {
       var term = terms[i];
       if (combined.indexOf(term) === -1) { return 0; }
       if (title.indexOf(term) !== -1) { titleHits += 1; }
       if (description.indexOf(term) !== -1 || body.indexOf(term) !== -1) { otherHits += 1; }
+      if (url.indexOf(term) !== -1) { urlHits += 1; }
     }
-    if (titleHits) { return 1000 + (titleHits * 20) + otherHits; }
-    return otherHits;
+    if (titleHits) { return 1000 + (titleHits * 20) + otherHits + urlHits; }
+    return otherHits + (urlHits * 5);
   }
 
   function clearResults() {
