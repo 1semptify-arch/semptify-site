@@ -1,0 +1,1219 @@
+{
+  "generated": "2026-11-29",
+  "schema": [
+    "id",
+    "title",
+    "citation",
+    "jurisdiction",
+    "category",
+    "summary",
+    "key_points",
+    "enforcement",
+    "effective_date"
+  ],
+  "source_files": [
+    "C:\\master-repo\\modules\\app-semptify-fastapi\\app\\data\\laws\\laws.json",
+    "C:\\master-repo\\modules\\app-semptify-fastapi\\app\\modules\\law_library\\expanded_laws.py"
+  ],
+  "entries": [
+    {
+      "id": "fair_housing_enforcement_remedies",
+      "title": "Fair Housing Act Enforcement and Remedies",
+      "citation": "42 U.S.C. § 3613",
+      "jurisdiction": "federal",
+      "category": "accountability",
+      "summary": "Provides private and governmental enforcement rights, remedies, and penalties for Fair Housing Act violations.",
+      "key_points": [
+        "Private persons may sue in federal or state court",
+        "Attorney fees and costs available to prevailing parties",
+        "Compensatory and punitive damages available",
+        "DOJ may bring civil actions for pattern-or-practice discrimination",
+        "Injunctive relief and equitable relief available",
+        "Statute of limitations is generally two years"
+      ],
+      "enforcement": "DOJ; HUD; federal and state courts",
+      "effective_date": "1968-04-11"
+    },
+    {
+      "id": "hud_fair_housing_complaint_process",
+      "title": "HUD Fair Housing Complaint Process",
+      "citation": "24 C.F.R. § 103",
+      "jurisdiction": "federal",
+      "category": "accountability",
+      "summary": "The administrative process for filing and resolving discrimination complaints with HUD's Office of Fair Housing and Equal Opportunity (FHEO).",
+      "key_points": [
+        "Complaint must be filed within one year of the alleged act",
+        "HUD investigates and attempts conciliation",
+        "If reasonable cause is found, HUD may charge before an administrative law judge",
+        "Complainants may elect to have the case heard in federal court",
+        "May result in damages, injunctive relief, civil penalties, and attorney fees"
+      ],
+      "enforcement": "HUD FHEO; DOJ; federal courts",
+      "effective_date": "1968-04-11"
+    },
+    {
+      "id": "housing_quality_standards",
+      "title": "HUD Housing Quality Standards (HQS)",
+      "citation": "24 C.F.R. § 982.401",
+      "jurisdiction": "federal",
+      "category": "accountability",
+      "summary": "Minimum health and safety standards that units must meet before a family can move into HUD-assisted housing and periodically thereafter.",
+      "key_points": [
+        "Covers sanitary facilities, food preparation, space and security, thermal environment, illumination, electricity, structure, and smoke detectors",
+        "PHAs or their inspectors perform inspections",
+        "Landlord must correct HQS failures",
+        "Tenant may be abated if HQS failures persist",
+        "Applies to Section 8 vouchers and project-based assistance"
+      ],
+      "enforcement": "PHAs; HUD",
+      "effective_date": "1974-08-22"
+    },
+    {
+      "id": "minneapolis_violations_bureau",
+      "title": "Minneapolis Housing Inspections and Violations Bureau",
+      "citation": "Minneapolis Code § 244",
+      "jurisdiction": "local",
+      "category": "accountability",
+      "summary": "Minneapolis enforces housing codes through inspections, citations, and orders to correct dangerous or substandard conditions.",
+      "key_points": [
+        "Tenants and city inspectors can report code violations",
+        "Landlords must correct violations within a set time",
+        "The city can issue administrative penalties",
+        "Emergency repairs can be ordered",
+        "Rental license can be revoked for serious or repeated violations"
+      ],
+      "enforcement": "Minneapolis Regulatory Services",
+      "effective_date": "2018-01-01"
+    },
+    {
+      "id": "minnesota_attorney_general_landlord_tenant",
+      "title": "Minnesota Attorney General Landlord-Tenant Enforcement",
+      "citation": "Minn. Stat. § 8.31",
+      "jurisdiction": "state",
+      "category": "accountability",
+      "summary": "Authorizes the Minnesota Attorney General to investigate and take civil action against deceptive, fraudulent, or illegal landlord practices.",
+      "key_points": [
+        "Can bring civil actions for consumer fraud and deceptive trade practices",
+        "May obtain injunctions, restitution, civil penalties, and attorney fees",
+        "Often used for systemic landlord abuses",
+        "Tenants can also file private lawsuits under Minn. Stat. § 325F",
+        "Complaints can be filed online or by mail"
+      ],
+      "enforcement": "Minnesota Attorney General's Office",
+      "effective_date": "1973-01-01"
+    },
+    {
+      "id": "minnesota_consumer_fraud_act",
+      "title": "Minnesota Consumer Fraud Act",
+      "citation": "Minn. Stat. § 325F.69",
+      "jurisdiction": "state",
+      "category": "accountability",
+      "summary": "Prohibits deceptive trade practices and false statements in consumer transactions, including rental advertising and lease representations.",
+      "key_points": [
+        "False or misleading advertising is prohibited",
+        "Applies to rental listings, lease terms, and fee disclosures",
+        "Private lawsuits allowed with actual damages and attorney fees",
+        "Attorney General can enforce",
+        "Does not require proof of intent for some violations"
+      ],
+      "enforcement": "Minnesota Attorney General; private lawsuits",
+      "effective_date": "1973-01-01"
+    },
+    {
+      "id": "minnesota_deceptive_trade_practices",
+      "title": "Minnesota Deceptive Trade Practices",
+      "citation": "Minn. Stat. § 325F.67",
+      "jurisdiction": "state",
+      "category": "accountability",
+      "summary": "Lists specific prohibited deceptive acts, such as bait-and-switch, fake discounts, and misrepresenting the characteristics of rental property.",
+      "key_points": [
+        "Misrepresenting the condition or availability of a unit is prohibited",
+        "Bait advertising is unlawful",
+        "Passing off used items as new is prohibited",
+        "Private right of action and Attorney General enforcement",
+        "Important for rental scams and false advertising"
+      ],
+      "enforcement": "Minnesota Attorney General; private lawsuits",
+      "effective_date": "1973-01-01"
+    },
+    {
+      "id": "minnesota_rent_escrow_formal",
+      "title": "Minnesota Rent Escrow Action",
+      "citation": "Minn. Stat. § 504B.385",
+      "jurisdiction": "state",
+      "category": "accountability",
+      "summary": "Allows a tenant to pay rent into court when a landlord fails to make necessary repairs or comply with the lease.",
+      "key_points": [
+        "Tenant must give landlord notice of the problem",
+        "Court can order repairs and release rent when work is done",
+        "Tenant may be awarded rent abatement",
+        "A useful alternative to withholding rent",
+        "Requires following court procedure"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "minnesota_tenant_screening_fairness",
+      "title": "Minnesota Tenant Screening and Application Fairness",
+      "citation": "Minn. Stat. § 504B.173",
+      "jurisdiction": "state",
+      "category": "accountability",
+      "summary": "Regulates tenant application fees, credit checks, and the information landlords must provide to applicants.",
+      "key_points": [
+        "Application fee cannot exceed actual cost of screening",
+        "Landlord must provide written criteria",
+        "Adverse action may require notice",
+        "Applicants can request copy of screening report",
+        "False information on application may lead to eviction"
+      ],
+      "enforcement": "Minnesota Attorney General; private lawsuits",
+      "effective_date": "2004-01-01"
+    },
+    {
+      "id": "retaliation_protections_accountability",
+      "title": "Retaliation Protections as Accountability",
+      "citation": "Minn. Stat. § 504B.285",
+      "jurisdiction": "state",
+      "category": "accountability",
+      "summary": "Landlords cannot retaliate against tenants for exercising legal rights, such as reporting code violations or joining a tenant union.",
+      "key_points": [
+        "Protected activity includes complaints to government and good-faith repair requests",
+        "Retaliatory eviction is a defense in court",
+        "Retaliatory rent increases are prohibited",
+        "Tenant has the burden of showing the landlord's action was retaliatory",
+        "Protections do not excuse nonpayment of rent"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "st_paul_rental_housing_registry",
+      "title": "St. Paul Rental Housing Registry",
+      "citation": "St. Paul Legislative Code § 246",
+      "jurisdiction": "local",
+      "category": "accountability",
+      "summary": "St. Paul requires rental properties to be registered, inspected, and maintained under city rental code standards.",
+      "key_points": [
+        "Rental properties must be registered with the city",
+        "Inspections may be triggered by complaints",
+        "Landlords must maintain code compliance",
+        "Tenants can report code violations",
+        "City can impose fees and penalties"
+      ],
+      "enforcement": "St. Paul Department of Safety and Inspections",
+      "effective_date": "2017-01-01"
+    },
+    {
+      "id": "minnesota_tenant_union_protections",
+      "title": "Tenant Organizing and Union Protections",
+      "citation": "Minn. Stat. § 504B.285",
+      "jurisdiction": "state",
+      "category": "accountability",
+      "summary": "Minnesota law protects tenants who organize, form tenant associations, or assert their rights, including retaliation protections for group action.",
+      "key_points": [
+        "Landlords cannot retaliate for tenant organizing",
+        "Tenants may collectively address habitability and lease issues",
+        "Retaliation presumption may apply after protected activity",
+        "Document all communications and group actions"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "tenant_remedies_landlord_accountability",
+      "title": "Tenant Remedies and Landlord Accountability",
+      "citation": "Minn. Stat. § 504B.395",
+      "jurisdiction": "state",
+      "category": "accountability",
+      "summary": "Minnesota law gives tenants several remedies when a landlord fails to maintain the property or comply with the lease, including a rent escrow action, rent abatement, and early termination.",
+      "key_points": [
+        "Tenant can seek rent abatement for reduced property value",
+        "A rent escrow action lets the court hold rent until repairs are ordered",
+        "Tenant may terminate for material breach",
+        "Retaliation is prohibited",
+        "Attorney fees may be recoverable",
+        "Document all conditions and communications"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "federal_anti_trafficking_housing",
+      "title": "Trafficking Victims Protection and Housing Protections",
+      "citation": "22 U.S.C. § 7101",
+      "jurisdiction": "federal",
+      "category": "accountability",
+      "summary": "Federal law that provides protections and services for victims of severe forms of trafficking, which can intersect with housing instability and exploitation.",
+      "key_points": [
+        "Trafficking survivors may be eligible for housing and services",
+        "Certification by HHS may be required for some benefits",
+        "Housing providers should not penalize survivors for trafficking-related circumstances",
+        "May intersect with VAWA and fair housing protections",
+        "Survivors can access legal and social services"
+      ],
+      "enforcement": "DOJ; HHS; DOL",
+      "effective_date": "2000-10-28"
+    },
+    {
+      "id": "vawa_protections_expanded",
+      "title": "VAWA Housing Protections — Expanded",
+      "citation": "34 U.S.C. § 12491",
+      "jurisdiction": "federal",
+      "category": "accountability",
+      "summary": "Expanded summary of housing protections for victims of domestic violence, dating violence, sexual assault, and stalking in federally assisted housing.",
+      "key_points": [
+        "Victims cannot be evicted or denied housing based on the violence",
+        "May terminate lease early without penalty",
+        "May request emergency transfer",
+        "Confidentiality of victim information required",
+        "Notice of VAWA rights must be provided",
+        "Also applies to Section 8 vouchers, public housing, LIHTC, and others"
+      ],
+      "enforcement": "HUD; DOJ; federal courts",
+      "effective_date": "2013-03-07"
+    },
+    {
+      "id": "landlord_commercial_activity",
+      "title": "Landlord Commercial Activity and Rental Operations",
+      "citation": "Minn. Stat. § 322C; § 333",
+      "jurisdiction": "state",
+      "category": "commerce",
+      "summary": "Landlords operating rental property as a business must comply with entity, licensing, tax, and data-practices laws in Minnesota.",
+      "key_points": [
+        "Landlords may operate as individuals, LLCs, or other entities",
+        "Some cities require rental licenses",
+        "Business must report income and expenses for tax purposes",
+        "Tenant screening and data handling are regulated",
+        "Commercial leases have different rules than residential"
+      ],
+      "enforcement": "Minnesota Secretary of State; Minnesota Department of Revenue; cities",
+      "effective_date": "1999-01-01"
+    },
+    {
+      "id": "landlord_tenant_as_contract",
+      "title": "Landlord-Tenant Relationship as Contract",
+      "citation": "Minn. Stat. § 504B",
+      "jurisdiction": "state",
+      "category": "commerce",
+      "summary": "A residential lease is a contract between landlord and tenant. Both parties must follow its terms, and Minnesota law provides minimum standards that cannot be waived.",
+      "key_points": [
+        "Lease terms must comply with state law",
+        "Provisions that waive tenant rights are generally unenforceable",
+        "Oral leases are valid for shorter terms",
+        "Landlord must provide a copy of the lease",
+        "Rent, security deposit, and termination terms must be clear",
+        "Breach of lease can lead to eviction or damages"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "minnesota_lease_renewal_nonrenewal",
+      "title": "Lease Renewal and Non-Renewal",
+      "citation": "Minn. Stat. § 504B.135",
+      "jurisdiction": "state",
+      "category": "commerce",
+      "summary": "Rules for ending or renewing a residential lease, including notice requirements for month-to-month and fixed-term tenancies.",
+      "key_points": [
+        "Month-to-month tenancies generally require notice equal to the rental period or less",
+        "Fixed-term leases expire on their end date unless renewed",
+        "Landlord must provide proper notice to terminate",
+        "Retaliatory non-renewal may be challenged",
+        "Local ordinances may add notice requirements"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "minnesota_mechanics_lien",
+      "title": "Minnesota Mechanic's Lien",
+      "citation": "Minn. Stat. § 514.01",
+      "jurisdiction": "state",
+      "category": "commerce",
+      "summary": "Allows contractors, subcontractors, and suppliers who improve real property to record a lien against the property if not paid.",
+      "key_points": [
+        "Must file a pre-lien notice in many residential cases",
+        "Lien must be recorded within a deadline after last work",
+        "Foreclosure can force sale of property to pay lien",
+        "Important for repair and habitability disputes",
+        "Repairs a tenant arranges do not create a lien"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1985-01-01"
+    },
+    {
+      "id": "minnesota_prompt_payment_contracts",
+      "title": "Minnesota Prompt Payment of Contractors and Subcontractors",
+      "citation": "Minn. Stat. § 326.975",
+      "jurisdiction": "state",
+      "category": "commerce",
+      "summary": "Requires owners and prime contractors to pay subcontractors and suppliers within a reasonable time, with interest penalties for late payment.",
+      "key_points": [
+        "Applies to certain construction and improvement contracts",
+        "Late payments accrue interest",
+        "May be relevant to repair contractors hired by landlords",
+        "Receipts for repairs a tenant arranges can be affected",
+        "Does not apply to all residential leases"
+      ],
+      "enforcement": "Minnesota courts; private lawsuits",
+      "effective_date": "1997-01-01"
+    },
+    {
+      "id": "minnesota_unconscionable_lease_terms",
+      "title": "Unconscionable Lease Terms",
+      "citation": "Minn. Stat. § 504B.121",
+      "jurisdiction": "state",
+      "category": "commerce",
+      "summary": "Minnesota law prohibits residential lease provisions that are unconscionable, including clauses that waive legal remedies or shift costs unfairly to the tenant.",
+      "key_points": [
+        "A court may refuse to enforce unconscionable lease terms",
+        "Clauses waiving statutory rights are often void",
+        "Liquidated-damage clauses are reviewed for fairness",
+        "Attorney-fee clauses must be reciprocal",
+        "Small-print or complex language is examined for fairness"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1985-01-01"
+    },
+    {
+      "id": "ucc_article_2a_leases",
+      "title": "Uniform Commercial Code (UCC) — Leases",
+      "citation": "Minn. Stat. § 336.2A-101 et seq.",
+      "jurisdiction": "state",
+      "category": "commerce",
+      "summary": "Minnesota's adopted UCC Article 2A governs leases of goods, including consumer and commercial leases, and provides default rules for lease formation, warranties, and remedies.",
+      "key_points": [
+        "Applies to the lease of goods, not real estate",
+        "Provides default rules for lease agreements",
+        "Covers express and implied warranties",
+        "Gives remedies for default by lessor or lessee",
+        "May not fully apply to residential real-property leases",
+        "Useful for equipment, appliances, and other tangible goods"
+      ],
+      "enforcement": "Minnesota courts",
+      "effective_date": "2001-08-01"
+    },
+    {
+      "id": "entry_access_general",
+      "title": "Landlord Entry and Access",
+      "citation": null,
+      "jurisdiction": "general",
+      "category": "entry_access",
+      "summary": "Landlords must provide reasonable notice before entering rental unit.",
+      "key_points": [
+        "24-48 hours notice typically required",
+        "Entry only for legitimate purposes",
+        "Emergency entry exception",
+        "Tenant may refuse unreasonable entry"
+      ],
+      "enforcement": null,
+      "effective_date": null
+    },
+    {
+      "id": "eviction_notice_general",
+      "title": "Eviction Notice Requirements",
+      "citation": null,
+      "jurisdiction": "general",
+      "category": "eviction",
+      "summary": "Landlords must follow proper legal procedures and provide adequate notice before eviction.",
+      "key_points": [
+        "Written notice required before filing",
+        "Notice period varies by reason",
+        "Self-help eviction is illegal",
+        "Tenant has right to contest in court"
+      ],
+      "enforcement": null,
+      "effective_date": null
+    },
+    {
+      "id": "minnesota_condemnation_unfit_housing",
+      "title": "Condemnation of Unfit Housing",
+      "citation": "Minn. Stat. § 463.15",
+      "jurisdiction": "state",
+      "category": "habitability",
+      "summary": "Cities and counties can condemn rental property that is unfit for human habitation and order repairs, closure, or demolition.",
+      "key_points": [
+        "Local officials can inspect and condemn dangerous housing",
+        "Notice and hearing rights may apply",
+        "Tenant may be displaced and entitled to relocation assistance",
+        "Condemnation can be a defense to paying full rent",
+        "Landlord must abate code violations to remove condemnation"
+      ],
+      "enforcement": "Local housing and health authorities",
+      "effective_date": "1979-01-01"
+    },
+    {
+      "id": "habitability_general",
+      "title": "Implied Warranty of Habitability",
+      "citation": null,
+      "jurisdiction": "general",
+      "category": "habitability",
+      "summary": "Landlords must maintain rental property in habitable condition with working essential services.",
+      "key_points": [
+        "Heat, water, electricity must work",
+        "No serious health or safety hazards",
+        "Structural integrity maintained",
+        "Repair remedies vary by state — verify your state's statute before acting"
+      ],
+      "enforcement": null,
+      "effective_date": null
+    },
+    {
+      "id": "minnesota_warranty_of_habitability",
+      "title": "Implied Warranty of Habitability",
+      "citation": "Minn. Stat. § 504B.161; Fritz v. Warthen",
+      "jurisdiction": "state",
+      "category": "habitability",
+      "summary": "Minnesota law and caselaw imply a warranty that residential rental premises are fit for human habitation, safe, and in reasonable repair.",
+      "key_points": [
+        "Landlord must keep premises fit for use",
+        "Includes structural, heating, plumbing, and electrical systems",
+        "Tenant remedies include rent abatement and rent escrow actions",
+        "Cannot be waived by lease",
+        "Defense to eviction for nonpayment"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1973-12-28"
+    },
+    {
+      "id": "continuum_of_care",
+      "title": "Continuum of Care Program",
+      "citation": "42 U.S.C. § 11302",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD program that funds local homeless service providers to deliver housing and services through a coordinated community response.",
+      "key_points": [
+        "Provides permanent supportive housing, rapid rehousing, and transitional programs",
+        "Requires coordinated entry system for prioritization",
+        "Projects compete for HUD funding annually",
+        "Housing First and low-barrier approaches encouraged",
+        "Tenant protections similar to other HUD programs"
+      ],
+      "enforcement": "HUD; local continuums of care",
+      "effective_date": "2009-05-20"
+    },
+    {
+      "id": "emergency_solutions_grants",
+      "title": "Emergency Solutions Grants (ESG)",
+      "citation": "42 U.S.C. § 11371",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD formula grants to states, cities, and nonprofits for homeless prevention, emergency shelter, rapid rehousing, and related services.",
+      "key_points": [
+        "Funds emergency shelter operations",
+        "Provides short-term rental assistance to prevent homelessness",
+        "Supports rapid rehousing",
+        "Requires participation in a coordinated entry system",
+        "Homeless prevention services limited to 24 months"
+      ],
+      "enforcement": "HUD; state and local grantees",
+      "effective_date": "2009-05-20"
+    },
+    {
+      "id": "family_unification_program",
+      "title": "Family Unification Program (FUP)",
+      "citation": "42 U.S.C. § 1437f note",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Housing Choice Voucher set-aside for families at risk of separation due to inadequate housing and youth aging out of foster care.",
+      "key_points": [
+        "Provides vouchers to prevent foster care placement or reunify families",
+        "Also serves youth ages 18 to 24 leaving foster care",
+        "Limited to 18 months for youth",
+        "Coordinates with child welfare agencies",
+        "Families must be referred by child welfare agency"
+      ],
+      "enforcement": "PHA; child welfare agencies; HUD",
+      "effective_date": "1990-11-28"
+    },
+    {
+      "id": "home_investment_partnerships",
+      "title": "HOME Investment Partnerships Program",
+      "citation": "42 U.S.C. § 12722",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Federal block-grant program to states and localities for affordable housing and low-income homeownership.",
+      "key_points": [
+        "Funds can be used for rental housing, tenant-based rental assistance, and homeownership",
+        "At least 90% of assisted families must be low-income",
+        "Participating jurisdictions (PJs) administer funds",
+        "May include income limits and rent limits",
+        "Tenant and homebuyer protections apply"
+      ],
+      "enforcement": "HUD; state and local PJs",
+      "effective_date": "1990-11-28"
+    },
+    {
+      "id": "hud_income_limits",
+      "title": "HUD Income Limits for Assisted Housing",
+      "citation": "42 U.S.C. § 1437a",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Defines income-eligibility thresholds (very low income, extremely low income, low income) for HUD-assisted and many affordable housing programs.",
+      "key_points": [
+        "Income limits are published annually by HUD for each metro area and county",
+        "Used for Section 8 vouchers, public housing, LIHTC, and other programs",
+        "Extremely low income is generally 30% of area median income",
+        "Very low income is generally 50% of area median income",
+        "Low income is generally 80% of area median income",
+        "Household size matters for eligibility"
+      ],
+      "enforcement": "HUD; PHAs; property owners",
+      "effective_date": "1974-08-22"
+    },
+    {
+      "id": "hud_vash",
+      "title": "HUD-VASH Vouchers for Veterans",
+      "citation": "38 U.S.C. § 2011",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Joint HUD and VA program combining Housing Choice Vouchers with VA supportive services for homeless veterans.",
+      "key_points": [
+        "Provides rental assistance and case management",
+        "Targeted to homeless veterans and their families",
+        "VA provides health and supportive services",
+        "HUD provides the voucher subsidy",
+        "Case management is required"
+      ],
+      "enforcement": "VA; HUD; local PHAs",
+      "effective_date": "1992-10-28"
+    },
+    {
+      "id": "hud_housing_choice_voucher",
+      "title": "Housing Choice Voucher Program (Section 8)",
+      "citation": "42 U.S.C. § 1437f",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD program that helps very low-income families, older adults, and people with disabilities afford decent, safe, and sanitary housing in the private market.",
+      "key_points": [
+        "Tenant-based vouchers move with the tenant",
+        "Project-based vouchers are tied to a specific property",
+        "Families pay roughly 30% of adjusted income for rent",
+        "Landlords must meet HUD housing quality standards",
+        "Participants have due-process rights in voucher terminations",
+        "Landlord participation is voluntary in most jurisdictions",
+        "VAWA protections apply to voucher holders"
+      ],
+      "enforcement": "HUD Office of Public and Indian Housing (PIH); PHAs",
+      "effective_date": "1974-08-22"
+    },
+    {
+      "id": "hopwa",
+      "title": "Housing Opportunities for Persons With AIDS (HOPWA)",
+      "citation": "42 U.S.C. § 12901",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD formula and competitive grants that provide housing assistance and supportive services for low-income persons living with HIV/AIDS and their families.",
+      "key_points": [
+        "Funds housing (rental, mortgage, utility assistance)",
+        "Provides supportive services and short-term rent assistance",
+        "Administered by states and localities",
+        "Income limits apply",
+        "Stability-focused to improve health outcomes"
+      ],
+      "enforcement": "HUD Office of HIV/AIDS Housing",
+      "effective_date": "1990-10-30"
+    },
+    {
+      "id": "lihtc",
+      "title": "Low-Income Housing Tax Credit (LIHTC)",
+      "citation": "26 U.S.C. § 42",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Federal tax-credit program that encourages private investment in affordable rental housing for low-income households.",
+      "key_points": [
+        "Tax credits are allocated to states and then to developers",
+        "Units must remain affordable for a minimum compliance period (usually 30 years)",
+        "Income restrictions apply to tenants",
+        "Rent limits are set by HUD for the area",
+        "Owners must follow state agency compliance rules",
+        "Tenant protections vary by state and local agreements"
+      ],
+      "enforcement": "IRS; state housing finance agencies; investors",
+      "effective_date": "1986-10-22"
+    },
+    {
+      "id": "mckinney_vento_homeless",
+      "title": "McKinney-Vento Homeless Assistance Act",
+      "citation": "42 U.S.C. § 11301",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Federal law that provides funding and coordinates services to address homelessness, including emergency shelter, transitional housing, and permanent supportive housing.",
+      "key_points": [
+        "Coordinates federal homeless programs",
+        "Funds Continuum of Care planning and services",
+        "Supports emergency shelters and rapid rehousing",
+        "Prioritizes vulnerable populations",
+        "Includes education protections for homeless children"
+      ],
+      "enforcement": "HUD; state and local continuums of care",
+      "effective_date": "1987-07-22"
+    },
+    {
+      "id": "national_housing_trust_fund",
+      "title": "National Housing Trust Fund",
+      "citation": "12 U.S.C. § 4568",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Federal housing fund that provides states with funding to increase and preserve the supply of rental housing for extremely and very low-income households.",
+      "key_points": [
+        "Capitalized by a small percentage of Fannie Mae and Freddie Mac business earnings",
+        "Funds are allocated to states by formula",
+        "Must primarily benefit extremely low-income families",
+        "States design their own programs within HUD guidelines",
+        "Can be used for rental, operating, and housing-support services"
+      ],
+      "enforcement": "HUD; state housing agencies",
+      "effective_date": "2008-07-30"
+    },
+    {
+      "id": "project_based_section8",
+      "title": "Project-Based Section 8",
+      "citation": "42 U.S.C. § 1437f",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Federal rental assistance tied to a specific property or unit rather than a tenant. The subsidy stays with the unit.",
+      "key_points": [
+        "Subsidy is attached to the unit, not the family",
+        "Tenant income must continue to qualify",
+        "Owners must maintain HUD housing quality standards",
+        "Tenants have lease and grievance protections",
+        "If tenant moves, the assistance does not follow",
+        "VAWA protections apply"
+      ],
+      "enforcement": "HUD; property owners; housing agencies",
+      "effective_date": "1974-08-22"
+    },
+    {
+      "id": "hud_public_housing",
+      "title": "Public Housing Program",
+      "citation": "42 U.S.C. § 1437",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD program that provides affordable rental housing for eligible low-income families, older adults, and persons with disabilities through publicly owned and operated developments.",
+      "key_points": [
+        "Owned and operated by public housing authorities (PHAs)",
+        "Rent is generally set at 30% of adjusted income",
+        "Residents have grievance and hearing rights",
+        "PHAs must comply with federal regulations and ACC contracts",
+        "Evictions require due process and good cause",
+        "Accessible units required for residents with disabilities"
+      ],
+      "enforcement": "HUD; PHAs; federal courts",
+      "effective_date": "1937-09-01"
+    },
+    {
+      "id": "section_202_elderly_housing",
+      "title": "Section 202 Supportive Housing for the Elderly",
+      "citation": "12 U.S.C. § 1701q",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD program that provides affordable housing with supportive services for older adults and people with disabilities.",
+      "key_points": [
+        "Designed for very low-income older adults and people with disabilities",
+        "Provides rental assistance tied to the project",
+        "Offers supportive services such as meals, housekeeping, and transportation",
+        "Nonprofit sponsors operate most Section 202 properties",
+        "Tenants pay rent based on income"
+      ],
+      "enforcement": "HUD Office of Housing",
+      "effective_date": "1959-09-23"
+    },
+    {
+      "id": "section_221d3_below_market",
+      "title": "Section 221(d)(3) Below Market Interest Rate Housing",
+      "citation": "12 U.S.C. § 1715l",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD insured below-market interest rate mortgages for rental and cooperative housing for moderate-income and displaced families.",
+      "key_points": [
+        "FHA mortgage insurance with below-market rates",
+        "Income and rent restrictions apply",
+        "Used for rental, cooperative, and displaced-person housing",
+        "Prepayment restrictions protect affordability",
+        "Many projects are older but still affordable"
+      ],
+      "enforcement": "HUD Office of Housing",
+      "effective_date": "1961-06-30"
+    },
+    {
+      "id": "section_236_below_market",
+      "title": "Section 236 Below Market Interest Rate Housing",
+      "citation": "12 U.S.C. § 1715z-1",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Older HUD program that provided mortgage subsidies to private developers in exchange for below-market rents for low- and moderate-income families.",
+      "key_points": [
+        "Subsidized mortgage interest for developers",
+        "Tenants pay basic rent or income-based rent",
+        "Properties may be privately owned",
+        "Prepayment and opt-out can affect affordability",
+        "HUD contracts govern rent and income limits"
+      ],
+      "enforcement": "HUD Office of Housing",
+      "effective_date": "1968-08-01"
+    },
+    {
+      "id": "hud_section_8_landlord_obligations",
+      "title": "Section 8 Landlord Obligations",
+      "citation": "24 C.F.R. § 982.453",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "Rules that landlords must follow when participating in the Section 8 Housing Choice Voucher program.",
+      "key_points": [
+        "Must maintain unit in decent, safe, and sanitary condition",
+        "Must comply with Housing Quality Standards (HQS)",
+        "Must use the HUD model lease or an approved lease",
+        "Must not discriminate against voucher holders (in many jurisdictions)",
+        "Must cooperate with PHA inspections and rent reasonableness",
+        "Must give proper notice before lease termination"
+      ],
+      "enforcement": "PHA; HUD",
+      "effective_date": "1974-08-22"
+    },
+    {
+      "id": "section_811_disability_housing",
+      "title": "Section 811 Supportive Housing for Persons with Disabilities",
+      "citation": "42 U.S.C. § 8013",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD program that funds supportive housing for very low-income adults with disabilities, often integrated into community settings.",
+      "key_points": [
+        "Targets non-elderly adults with disabilities",
+        "Can be project-based or project rental assistance",
+        "Requires supportive services tailored to residents",
+        "Promotes community integration and independent living",
+        "Often administered by state agencies and nonprofits"
+      ],
+      "enforcement": "HUD; state and local agencies",
+      "effective_date": "1992-10-28"
+    },
+    {
+      "id": "shelter_plus_care",
+      "title": "Shelter Plus Care Program",
+      "citation": "42 U.S.C. § 11381 et seq.",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "HUD rental assistance program that paired housing with supportive services for homeless persons with disabilities. Shelter Plus Care was consolidated into the Continuum of Care program in 2012; that combined authority is what is cited here.",
+      "key_points": [
+        "Tenant-based, project-based, and sponsor-based assistance",
+        "Requires matching supportive services",
+        "Participants must have a disability",
+        "Must be homeless at program entry",
+        "Services include mental health, substance abuse, and employment support"
+      ],
+      "enforcement": "HUD; local program administrators",
+      "effective_date": "1992-10-28"
+    },
+    {
+      "id": "usda_section_515_rural_rental",
+      "title": "USDA Section 515 Rural Rental Housing",
+      "citation": "42 U.S.C. § 1485",
+      "jurisdiction": "federal",
+      "category": "housing_assistance",
+      "summary": "USDA Rural Development program that provides low-cost mortgage loans to develop affordable rental housing in rural areas.",
+      "key_points": [
+        "Targets rural communities and small towns",
+        "Provides low-interest direct and guaranteed loans",
+        "Rents are set for low- and very low-income tenants",
+        "Properties must remain affordable for the loan term",
+        "Rural Housing Service administers the program"
+      ],
+      "enforcement": "USDA Rural Development",
+      "effective_date": "1963-01-01"
+    },
+    {
+      "id": "lease_termination_general",
+      "title": "Lease Termination and Renewal",
+      "citation": null,
+      "jurisdiction": "general",
+      "category": "lease_termination",
+      "summary": "Rules for ending tenancy and lease renewal/non-renewal.",
+      "key_points": [
+        "Written notice required to end month-to-month",
+        "Fixed-term leases end on their own date",
+        "Early termination may require cause or penalty",
+        "Some jurisdictions require renewal notice"
+      ],
+      "enforcement": null,
+      "effective_date": null
+    },
+    {
+      "id": "rent_increase_general",
+      "title": "Rent Increase Requirements",
+      "citation": null,
+      "jurisdiction": "general",
+      "category": "rent_payment",
+      "summary": "Rent increases must follow proper notice procedures and lease terms.",
+      "key_points": [
+        "Cannot increase during lease term without clause",
+        "Written notice required for increase",
+        "Notice period varies by jurisdiction",
+        "No rent control in most areas"
+      ],
+      "enforcement": null,
+      "effective_date": null
+    },
+    {
+      "id": "retaliation_general",
+      "title": "Protection Against Retaliation",
+      "citation": null,
+      "jurisdiction": "general",
+      "category": "retaliation",
+      "summary": "Landlords cannot retaliate against tenants for exercising legal rights.",
+      "key_points": [
+        "Protected activities include complaints to authorities",
+        "Retaliation presumed if action within 90 days",
+        "Tenant may have defense to eviction",
+        "May recover damages for retaliation"
+      ],
+      "enforcement": null,
+      "effective_date": null
+    },
+    {
+      "id": "security_deposit_general",
+      "title": "Security Deposit Limits and Return",
+      "citation": null,
+      "jurisdiction": "general",
+      "category": "security_deposit",
+      "summary": "Landlords must return security deposits within a specified time after move-out, minus documented deductions.",
+      "key_points": [
+        "Deposit must be returned within statutory timeframe",
+        "Deductions must be itemized in writing",
+        "Landlord must provide receipts for repairs",
+        "Tenant may sue for wrongful withholding"
+      ],
+      "enforcement": null,
+      "effective_date": null
+    },
+    {
+      "id": "emotional_support_animals_hud",
+      "title": "Emotional Support Animals in Housing (HUD)",
+      "citation": "HUD FHEO Notice 2020-01",
+      "jurisdiction": "federal",
+      "category": "service_animals",
+      "summary": "HUD guidance explaining when housing providers must accept emotional support animals as a reasonable accommodation under the Fair Housing Act.",
+      "key_points": [
+        "Emotional support animals provide disability-related support even without training",
+        "Housing providers may confirm disability and need if not readily apparent",
+        "Internet certificates alone are not reliable documentation",
+        "Providers cannot charge pet fees, but may charge for damage",
+        "Breed, size, or weight restrictions alone are not valid reasons to deny",
+        "Unique animals require a stronger showing of necessity"
+      ],
+      "enforcement": "HUD Office of Fair Housing and Equal Opportunity",
+      "effective_date": "2020-01-28"
+    },
+    {
+      "id": "minnesota_service_animal_law",
+      "title": "Minnesota Service Animal Law",
+      "citation": "Minn. Stat. § 256C.02",
+      "jurisdiction": "state",
+      "category": "service_animals",
+      "summary": "Minnesota law protects the rights of people with disabilities to be accompanied by service animals in public places and housing.",
+      "key_points": [
+        "Service animals in training also covered in some situations",
+        "Places of public accommodation must allow service animals",
+        "Housing providers must comply with state and federal disability laws",
+        "No extra charge for service animal",
+        "Handler is responsible for care and supervision"
+      ],
+      "enforcement": "Minnesota Department of Human Rights; state courts",
+      "effective_date": "2004-01-01"
+    },
+    {
+      "id": "reasonable_accommodation_hud",
+      "title": "Reasonable Accommodations in Federally Assisted Housing",
+      "citation": "24 C.F.R. § 100.204",
+      "jurisdiction": "federal",
+      "category": "service_animals",
+      "summary": "HUD regulation implementing the Fair Housing Act requirement that housing providers make reasonable accommodations for persons with disabilities.",
+      "key_points": [
+        "Accommodation must be necessary for equal use and enjoyment",
+        "Cannot impose undue financial or administrative burden",
+        "Cannot fundamentally alter the program",
+        "Examples include assistance animals, parking, and transfer policies",
+        "Request and response should be documented"
+      ],
+      "enforcement": "HUD FHEO; DOJ; federal courts",
+      "effective_date": "1996-03-05"
+    },
+    {
+      "id": "ada_service_animals_public_accommodations",
+      "title": "Service Animals Under the ADA",
+      "citation": "28 C.F.R. § 36.104",
+      "jurisdiction": "federal",
+      "category": "service_animals",
+      "summary": "Title II and Title III of the ADA define service animals as dogs (and miniature horses in some cases) trained to do work or perform tasks for a person with a disability in public spaces.",
+      "key_points": [
+        "Only dogs are service animals under ADA; miniature horses may qualify separately",
+        "Must be trained to perform a task related to the disability",
+        "Emotional support animals are not service animals under the ADA",
+        "Applies to public accommodations and state/local government services",
+        "In housing, the Fair Housing Act is usually broader",
+        "No certification or special tag required"
+      ],
+      "enforcement": "DOJ Civil Rights Division; DOJ complaints",
+      "effective_date": "2010-09-15"
+    },
+    {
+      "id": "service_animals_fha",
+      "title": "Service Animals in Housing (FHA)",
+      "citation": "42 U.S.C. § 3604(f)",
+      "jurisdiction": "federal",
+      "category": "service_animals",
+      "summary": "Under the Fair Housing Act, assistance animals are not 'pets' and must be accommodated in housing when needed by a person with a disability.",
+      "key_points": [
+        "Dogs and other animals can be assistance animals",
+        "Assistance animals perform work, tasks, or provide emotional support",
+        "No breed, size, or weight restrictions apply by default",
+        "Landlords can request reliable disability-related documentation if not apparent",
+        "Cannot charge pet fees or deposits, but tenant is liable for damage",
+        "Public accommodations (ADA) rules are stricter and require a service dog"
+      ],
+      "enforcement": "HUD; DOJ; federal courts",
+      "effective_date": "1988-09-13"
+    },
+    {
+      "id": "minnesota_constructive_eviction",
+      "title": "Constructive Eviction",
+      "citation": "Minn. Stat. § 504B",
+      "jurisdiction": "state",
+      "category": "tenant_rights",
+      "summary": "When a landlord's failure to maintain the premises or interference with the tenant's use makes the unit uninhabitable, the tenant may treat the lease as terminated.",
+      "key_points": [
+        "Landlord must substantially deprive tenant of use and enjoyment",
+        "Tenant must generally give notice and a chance to cure",
+        "Tenant may vacate and stop paying rent",
+        "Can be a defense in an eviction action",
+        "Document the conditions and departure carefully"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "minneapolis_rent_control_and_just_cause",
+      "title": "Minneapolis Rent Stabilization and Just Cause Eviction",
+      "citation": "Minneapolis Ordinance 2022-15",
+      "jurisdiction": "local",
+      "category": "tenant_rights",
+      "summary": "Minneapolis voter-approved ordinance limiting rent increases and requiring just-cause for certain non-renewals and terminations.",
+      "key_points": [
+        "Caps annual rent increases for most residential units",
+        "Requires just-cause for non-renewal of certain tenancies",
+        "Exemptions exist for newer construction and some small landlords",
+        "Landlord must provide notice of tenant rights",
+        "Disputes can be filed with city or court"
+      ],
+      "enforcement": "Minneapolis Regulatory Services",
+      "effective_date": "2023-01-01"
+    },
+    {
+      "id": "landlord_tenant_security_minnesota",
+      "title": "Minnesota Landlord-Tenant Security and Access",
+      "citation": "Minn. Stat. § 504B.211",
+      "jurisdiction": "state",
+      "category": "tenant_rights",
+      "summary": "Rules for landlord entry into rental units, including notice requirements and tenant privacy rights.",
+      "key_points": [
+        "Landlord must make a good-faith effort to notify tenant before entry",
+        "Reasonable notice is required except for emergencies",
+        "Tenant may not unreasonably refuse entry for repairs or showings",
+        "Emergency entry allowed for urgent conditions",
+        "Harassment through repeated or unjustified entry is prohibited"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "minnesota_rent_receipt",
+      "title": "Minnesota Rent Receipt and Payment Records",
+      "citation": "Minn. Stat. § 504B.118",
+      "jurisdiction": "state",
+      "category": "tenant_rights",
+      "summary": "Landlords must provide tenants with a written receipt for rent paid in cash or by any means other than personal check.",
+      "key_points": [
+        "Receipt must state amount, date, and purpose",
+        "Tenants should keep all rent records",
+        "Electronic payments are acceptable if documented",
+        "Disputes over payment require evidence",
+        "Failure to provide receipt is a misdemeanor"
+      ],
+      "enforcement": "Minnesota District Courts; local authorities",
+      "effective_date": "1985-01-01"
+    },
+    {
+      "id": "minnesota_utility_shutoff_protection",
+      "title": "Minnesota Utility Shutoff Protections",
+      "citation": "Minn. Stat. § 216B.096",
+      "jurisdiction": "state",
+      "category": "tenant_rights",
+      "summary": "Limits when and how electric, gas, and water utilities can shut off service, including notice, payment plans, and winter protections.",
+      "key_points": [
+        "Utility must give written notice before disconnection",
+        "Winter restrictions apply for residential heating",
+        "Customers can request a reasonable payment agreement",
+        "Medical emergencies can delay shutoff",
+        "Landlords cannot shut off utilities to force a tenant out",
+        "Self-help utility shutoff by landlord is illegal"
+      ],
+      "enforcement": "Minnesota Public Utilities Commission; utilities",
+      "effective_date": "1977-01-01"
+    },
+    {
+      "id": "minnesota_notice_of_sale_new_owner",
+      "title": "Notice of Sale and Transfer of Rental Property",
+      "citation": "Minn. Stat. § 504B.151",
+      "jurisdiction": "state",
+      "category": "tenant_rights",
+      "summary": "Landlords must notify tenants when rental property is sold or transferred, including information about where to send rent.",
+      "key_points": [
+        "Tenant must be given notice of new owner and payment address",
+        "Security deposit must be transferred or returned",
+        "New owner assumes landlord's obligations",
+        "Old owner remains liable until deposit is transferred",
+        "Tenants should confirm new payment instructions"
+      ],
+      "enforcement": "Minnesota District Courts",
+      "effective_date": "1985-01-01"
+    },
+    {
+      "id": "minnesota_lockouts_self_help",
+      "title": "Prohibition of Self-Help Evictions and Lockouts",
+      "citation": "Minn. Stat. § 504B.225",
+      "jurisdiction": "state",
+      "category": "tenant_rights",
+      "summary": "Landlords cannot change locks, shut off utilities, or remove tenant property without a court order; self-help evictions are illegal.",
+      "key_points": [
+        "Changing locks without court order is illegal",
+        "Utility shutoffs are prohibited as retaliation",
+        "Tenant may recover damages for illegal lockout",
+        "Landlord must use formal court eviction process",
+        "Tenant can seek emergency relief"
+      ],
+      "enforcement": "Minnesota District Courts; law enforcement",
+      "effective_date": "1999-08-01"
+    },
+    {
+      "id": "st_paul_rent_stabilization",
+      "title": "St. Paul Rent Stabilization",
+      "citation": "St. Paul Ordinance 18-101",
+      "jurisdiction": "local",
+      "category": "tenant_rights",
+      "summary": "St. Paul voter-approved rent control ordinance that limits annual rent increases for most residential rental units.",
+      "key_points": [
+        "Limits annual rent increase percentage",
+        "Applies to most residential rental properties",
+        "Exemptions for newly constructed units and some government-assisted housing",
+        "Landlords must provide required notices",
+        "Tenants can challenge increases above the limit"
+      ],
+      "enforcement": "St. Paul Department of Safety and Inspections",
+      "effective_date": "2022-05-01"
+    },
+    {
+      "id": "minnesota_adult_protective_services",
+      "title": "Adult Protective Services (APS)",
+      "citation": "Minn. Stat. § 626.5571",
+      "jurisdiction": "state",
+      "category": "vulnerable_adults",
+      "summary": "Authorizes counties to provide protective services to vulnerable adults who are being or have been maltreated and cannot protect themselves.",
+      "key_points": [
+        "Services are voluntary unless court-ordered",
+        "Can include emergency shelter, medical care, financial management, and legal services",
+        "Least-restrictive alternative is required",
+        "May petition for guardianship or conservatorship if necessary",
+        "Advocates for client self-determination"
+      ],
+      "enforcement": "County adult protection units; DHS",
+      "effective_date": "1995-01-01"
+    },
+    {
+      "id": "minnesota_financial_exploitation_vulnerable_adults",
+      "title": "Financial Exploitation of Vulnerable Adults",
+      "citation": "Minn. Stat. § 609.2325",
+      "jurisdiction": "state",
+      "category": "vulnerable_adults",
+      "summary": "Criminal statute penalizing the financial exploitation of a vulnerable adult, including misuse of funds, property, or identity by a person in a position of trust.",
+      "key_points": [
+        "Includes theft, misuse, and unauthorized use of funds or property",
+        "Applies to caregivers, family members, and those with authority over a vulnerable adult",
+        "Severity of charge depends on value and circumstances",
+        "Victims may also pursue civil remedies",
+        "Mandated reporters must report suspected exploitation"
+      ],
+      "enforcement": "Law enforcement; county attorneys; DHS",
+      "effective_date": "1995-01-01"
+    },
+    {
+      "id": "minnesota_harassment_of_vulnerable_adult",
+      "title": "Harassment of Vulnerable Adults",
+      "citation": "Minn. Stat. § 609.749",
+      "jurisdiction": "state",
+      "category": "vulnerable_adults",
+      "summary": "Minnesota criminal harassment law can protect vulnerable adults from repeated, intrusive, or threatening behavior, including by landlords, neighbors, or caregivers.",
+      "key_points": [
+        "Harassment requires a course of conduct, not a single incident",
+        "Can include phone calls, mail, electronic contact, or following",
+        "Victims can seek a harassment restraining order",
+        "Landlord-tenant disputes can include harassment claims",
+        "Evidence of pattern is important"
+      ],
+      "enforcement": "Law enforcement; Minnesota District Courts",
+      "effective_date": "1993-01-01"
+    },
+    {
+      "id": "minnesota_vulnerable_adults_act",
+      "title": "Minnesota Vulnerable Adults Act",
+      "citation": "Minn. Stat. § 626.557",
+      "jurisdiction": "state",
+      "category": "vulnerable_adults",
+      "summary": "Minnesota's central law for reporting and investigating maltreatment of vulnerable adults, including abuse, neglect, and financial exploitation.",
+      "key_points": [
+        "Vulnerable adults include older adults, people with disabilities, and those receiving services",
+        "Certain professionals and facility staff must report suspected maltreatment",
+        "Reports go to the Minnesota Adult Abuse Reporting Center (MAARC)",
+        "Investigations can lead to protective services, law enforcement, or licensing action",
+        "Failure to report by mandated reporters is a misdemeanor",
+        "Reporter identity is protected"
+      ],
+      "enforcement": "Minnesota Department of Human Services; county agencies; law enforcement",
+      "effective_date": "1980-01-01"
+    },
+    {
+      "id": "minnesota_vulnerable_adult_emergency_services",
+      "title": "Vulnerable Adult Emergency Protective Services",
+      "citation": "Minn. Stat. § 626.5571",
+      "jurisdiction": "state",
+      "category": "vulnerable_adults",
+      "summary": "Allows counties to take emergency action, including temporary placement or services, to protect a vulnerable adult in immediate danger.",
+      "key_points": [
+        "Used when there is imminent risk of harm",
+        "Requires a court order for most involuntary actions",
+        "Emergency services are temporary",
+        "Adult protection works with law enforcement",
+        "Client preferences considered when safe"
+      ],
+      "enforcement": "County adult protection; DHS",
+      "effective_date": "1995-01-01"
+    },
+    {
+      "id": "vulnerable_adult_housing_protections",
+      "title": "Vulnerable Adult Housing and Tenancy Protections",
+      "citation": "Minn. Stat. § 504B",
+      "jurisdiction": "state",
+      "category": "vulnerable_adults",
+      "summary": "Minnesota landlord-tenant law applies to all adults, including vulnerable adults; additional protections may arise through adult protection, conservatorship, or fair housing accommodations.",
+      "key_points": [
+        "Tenants with disabilities may request reasonable accommodations",
+        "Caregivers or representatives can act with proper authority",
+        "Adult protection can intervene in landlord-tenant disputes involving abuse or neglect",
+        "Conservatorship can help manage rent and finances",
+        "Retaliation protections still apply"
+      ],
+      "enforcement": "Minnesota District Courts; DHS; county APS",
+      "effective_date": "1999-08-01"
+    }
+  ]
+}

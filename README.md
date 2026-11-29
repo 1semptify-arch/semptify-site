@@ -15,6 +15,13 @@ python build.py --serve  # serve dist/ at http://127.0.0.1:8810
 
 Python 3.11+ stdlib only. No pip, npm, webfonts, CDN, or external assets.
 
+## Frozen data exports
+
+`python tools/export_phase2.py` manually refreshes the law-library snapshot in
+`data/laws.json` from the read-only app source files. Run it only when an
+export refresh is intentional, then review `data/laws_export_report.txt` and
+the git diff. The normal build never reads or imports the app.
+
 ## Layout
 
 - `content/` — one HTML fragment per page, with front matter.
