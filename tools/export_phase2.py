@@ -20,6 +20,14 @@ EXPANDED_LAWS = APP_ROOT / "app" / "modules" / "law_library" / "expanded_laws.py
 OUT = ROOT / "data" / "laws.json"
 REPORT = ROOT / "data" / "laws_export_report.txt"
 
+CITATION_CORRECTIONS = {
+    "hud_fair_housing_complaint_process": {
+        "from": "24 C.F.R. § 103",
+        "to": "24 C.F.R. Part 103",
+        "reason": "eCFR has no title-24 section 103; HUD fair-housing complaint processing is Part 103",
+    }
+}
+
 SCHEMA_KEYS = [
     "id",
     "title",
@@ -51,6 +59,11 @@ def normalize(entry: dict, source: str, dropped: list[dict]) -> dict:
     row["id"] = entry.get("id")
     row["title"] = entry.get("title")
     row["citation"] = entry.get("citation") or entry.get("statute_citation")
+    correction = CITATION_CORRECTIONS.get(str(row["id"]))
+    row["citation_corrected"] = False
+    if correction and row["citation"] == correction["from"]:
+        row["citation"] = correction["to"]
+        row["citation_corrected"] = True
     row["jurisdiction"] = entry.get("jurisdiction")
     row["category"] = entry.get("category")
     row["summary"] = entry.get("summary")
@@ -74,6 +87,7 @@ def main() -> int:
     expanded = load_expanded(EXPANDED_LAWS)
     entries: list[dict] = []
     dropped: list[dict] = []
+    corrections: list[dict] = []
     seen: set[str] = set()
 
     for key, entry in base.items():
@@ -81,12 +95,16 @@ def main() -> int:
         if row["id"] in seen:
             raise ValueError(f"duplicate law id {row['id']}")
         seen.add(row["id"])
+        if row.pop("citation_corrected"):
+            corrections.append(row)
         entries.append(row)
     for key, entry in expanded.items():
         row = normalize(dict(entry), "app/modules/law_library/expanded_laws.py", dropped)
         if row["id"] in seen:
             raise ValueError(f"duplicate law id {row['id']}")
         seen.add(row["id"])
+        if row.pop("citation_corrected"):
+            corrections.append(row)
         entries.append(row)
 
     entries.sort(key=lambda item: (str(item.get("category") or ""), str(item.get("title") or "")))
@@ -107,8 +125,17 @@ def main() -> int:
         f"expanded entries: {len(expanded)}",
         f"fields dropped total: {len(dropped)}",
         "",
-        "Dropped field counts:",
+        "Citation corrections:",
     ]
+    if corrections:
+        lines.extend(
+            f"- {item['id']}: {CITATION_CORRECTIONS[item['id']]['from']} -> {item['citation']} "
+            f"({CITATION_CORRECTIONS[item['id']]['reason']})"
+            for item in corrections
+        )
+    else:
+        lines.append("- none")
+    lines.extend(["", "Dropped field counts:"])
     lines.extend(f"- {field}: {count}" for field, count in sorted(counts.items()))
     lines.extend(["", "Dropped fields by entry:"])
     for item in dropped:

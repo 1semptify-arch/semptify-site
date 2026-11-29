@@ -5,6 +5,9 @@ base entries: 7
 expanded entries: 63
 fields dropped total: 280
 
+Citation corrections:
+- hud_fair_housing_complaint_process: 24 C.F.R. § 103 -> 24 C.F.R. Part 103 (eCFR has no title-24 section 103; HUD fair-housing complaint processing is Part 103)
+
 Dropped field counts:
 - full_text: 63
 - keywords: 7
