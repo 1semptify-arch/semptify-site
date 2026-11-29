@@ -107,6 +107,12 @@ def run(root: Path, dist: Path) -> dict:
         if not (url.startswith("/library/") or url == "/library/" or url.startswith("/help/") or url == "/help/"):
             continue
         text = path.read_text(encoding="utf-8")
+        if "Review status: beta - adapted from unreviewed source material; not yet checked against the official text." not in text and "Review status: vetted" not in text:
+            failures.append(f"{url}: rendered page is missing the review-status line")
+        if not re.search(r"Last checked: \d{4}-\d{2}-\d{2}", text):
+            failures.append(f"{url}: rendered page is missing the last-checked date")
+        if "Source:" not in text:
+            failures.append(f"{url}: rendered page is missing the source line")
         for href in external_anchors(text):
             external_count += 1
             host = urlsplit(href).netloc.lower()

@@ -440,6 +440,27 @@ def augment_content(page: dict, site: dict, pillars: list[dict], promises: list[
     return body
 
 
+def review_block_html(page: dict) -> str:
+    meta = page["meta"]
+    section = meta.get("section", "")
+    if not (section.startswith("library") or section.startswith("help")):
+        return ""
+    status = meta.get("review_status", "beta")
+    if status == "vetted":
+        status_line = "Review status: vetted - checked against the source listed below."
+    else:
+        status_line = "Review status: beta - adapted from unreviewed source material; not yet checked against the official text."
+    reviewed = meta.get("reviewed", "not recorded")
+    source = meta.get("source", "not recorded")
+    return (
+        '<aside class="review-block" aria-label="Review status">'
+        f'<p><strong>{esc(status_line)}</strong></p>'
+        f'<p>Last checked: {esc(reviewed)}</p>'
+        f'<p>Source: {esc(source)}</p>'
+        '</aside>'
+    )
+
+
 def render_page(page: dict, site: dict, pillars: list[dict], promises: list[dict], template: str) -> str:
     meta = page["meta"]
     app_base = site.get("app_base", "https://semptify.org/app")
@@ -460,6 +481,7 @@ def render_page(page: dict, site: dict, pillars: list[dict], promises: list[dict
         "primary_nav": primary_nav_html(page),
         "contextbar": contextbar_html(page, site, pillars, promises),
         "content": content,
+        "review_block": review_block_html(page),
         "next_step": next_step_html(page),
     }
     for key, value in replacements.items():

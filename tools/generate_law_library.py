@@ -111,8 +111,7 @@ def law_page(entry: dict) -> str:
         )
     ]
     parts.append("<section>")
-    parts.append("  <h2>Plain summary</h2>")
-    parts.append(f"  <p>{esc(summary)}</p>")
+    parts.append("  <h2>Before you rely on this</h2>")
     if str(entry.get("jurisdiction")) == "general":
         parts.append("  <p>This is a general orientation entry. State and local rules control the details of a real situation.</p>")
     parts.append("  <p><strong>This is general legal information, not legal advice.</strong></p>")
@@ -127,11 +126,11 @@ def law_page(entry: dict) -> str:
         parts.append("</section>")
     parts.append('<section class="official-source">')
     parts.append("  <h2>Official source</h2>")
-    if citation:
-        parts.append(f'  <p class="citation-line">Citation: {esc(citation)}</p>')
     if citation and linkable_citation(citation):
-        parts.append("  <p>The linked citation goes to an official source. Text after the linked portion remains unlinked when it does not identify a statute or regulation section.</p>")
-    else:
+        parts.append(f'  <p class="citation-line">Read the official text: {esc(citation)}</p>')
+    elif citation:
+        parts.append(f'  <p class="citation-line">Citation: {esc(citation)}</p>')
+    if not citation or not linkable_citation(citation):
         directory, label = directory_for(entry)
         parts.append(f"  <p>No official online source is linked for this entry yet. Use <a href=\"{directory}\">{esc(label)}</a> to reach the relevant official directory.</p>")
     parts.append("</section>")
@@ -166,7 +165,8 @@ def law_index(entries: list[dict]) -> str:
     ]
     parts.append("<section class=\"notice\">")
     parts.append("  <h2>Honest coverage</h2>")
-    parts.append(f"  <p>This library currently has {len(entries)} frozen entries. Most are federal or Minnesota-oriented; general entries are orientation only. Entries are beta until line-by-line legal review is complete.</p>")
+    parts.append(f"  <p>This library currently has {len(entries)} frozen entries. Most are federal or Minnesota-oriented; general entries are orientation only.</p>")
+    parts.append("  <p>These summaries are beta: they are adapted from unreviewed material and are being checked against the official text. Always read the official source before relying on an entry.</p>")
     parts.append("  <p><strong>This is general legal information, not legal advice.</strong></p>")
     parts.append("</section>")
     for category in sorted(categories):
