@@ -152,7 +152,7 @@ def run(root: Path, dist: Path) -> dict:
         failures.extend(f"external official link failed: {line}" for line in dead)
 
     report = (
-        f"gate 6 sources: {metadata_checked} library/help content pages checked, "
+        f"gate 6 sources: {metadata_checked} library/help/search content pages checked, "
         f"{external_count} external anchors checked against allowlist, "
         f"{law_pages} law pages checked, {glossary_terms} glossary terms checked, {len(citation_hosts)} citation hosts, {external_note}"
     )

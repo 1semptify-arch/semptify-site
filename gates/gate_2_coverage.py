@@ -94,5 +94,6 @@ def run(root: Path, dist: Path) -> dict:
     if missing_sitemap:
         failures.append("sitemap missing pages: " + ", ".join(missing_sitemap))
 
-    report = f"gate 2 coverage: {len(promises)} promises covered, {len(pillars)} pillars checked, {len(page_urls)} pages reachable/sitemap-checked"
+    help_pages = sum(1 for url in page_urls if url == "/help/" or url.startswith("/help/"))
+    report = f"gate 2 coverage: {len(promises)} promises covered, {len(pillars)} pillars checked, {len(page_urls)} pages reachable/sitemap-checked, {help_pages} help pages included"
     return {"ok": not failures, "failures": failures, "report": report}
