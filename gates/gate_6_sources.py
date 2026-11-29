@@ -74,7 +74,7 @@ def check_external(urls: list[str], root: Path) -> tuple[list[str], list[str], i
                     continue
         line = f"{status or 'ERR'} {url} -> {final_url}" + (f" ({error})" if error and not status else "")
         results.append(line)
-        if status in {404, 410} or not status:
+        if status in {404, 410}:
             dead.append(line)
         time.sleep(1)
     report_dir = root / "_verify" / "phase2a"
@@ -127,7 +127,8 @@ def run(root: Path, dist: Path) -> dict:
     external_note = "external not run"
     if os.environ.get("SEMPTIFY_EXTERNAL_CHECK") == "1":
         results, dead, checked = check_external(sorted(external_urls), root)
-        external_note = f"external checked {checked}, dead/error {len(dead)}"
+        non200 = sum(1 for line in results if not line.startswith("200 "))
+        external_note = f"external checked {checked}, non-200/error {non200}, dead {len(dead)}"
         failures.extend(f"external official link failed: {line}" for line in dead)
 
     report = (

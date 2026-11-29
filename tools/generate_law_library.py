@@ -91,7 +91,7 @@ def directory_for(entry: dict) -> tuple[str, str]:
         return "https://www.hud.gov/", "the U.S. Department of Housing and Urban Development"
     if "minneapolis" in citation or "st. paul" in citation or jurisdiction in {"municipal", "local"}:
         return "https://www.usa.gov/local-governments", "the USA.gov local government directory"
-    return "https://www.usa.gov/state-courts", "the USA.gov state court directory"
+    return "https://www.usa.gov/courts", "the USA.gov state court directory"
 
 
 def law_page(entry: dict) -> str:
@@ -209,7 +209,7 @@ def states_page() -> str:
         + "  <h2>Depth today</h2>\n"
         + "  <p>This table covers all 50 states + DC so the limit is visible instead of implied. "
         + "For states without written pages, use the shared official directories: "
-        + '<a href="https://www.usa.gov/state-courts">USA.gov state courts</a> and '
+        + '<a href="https://www.usa.gov/courts">USA.gov state courts</a> and '
         + '<a href="https://www.usa.gov/local-governments">USA.gov local governments</a>.</p>\n'
         + '  <div class="table-wrap"><table>\n'
         + "    <thead><tr><th>State</th><th>Depth today</th></tr></thead>\n"
