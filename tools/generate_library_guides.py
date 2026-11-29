@@ -8,6 +8,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+from library_editorial import GROUP_A_GUIDES
+
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
@@ -208,9 +210,135 @@ def generate_situations() -> None:
         write_content(f"library/situations/{entry['id']}.html", situation_page(entry, laws_by_id))
 
 
+def guide_text(value: object) -> str:
+    text = clean_text(value)
+    text = text.replace("'Attorney Lee' or 'legal aid intake'", "the attorney or legal-aid intake")
+    return text
+
+
+def howto_group_a_page(guide: dict) -> str:
+    parts = [
+        front_matter(
+            guide["title"],
+            guide["description"],
+            "library/how-to",
+            guide["next"],
+            guide["source"],
+            "beta",
+            "kicker: How-to guide\nstatus: beta\n",
+        )
+    ]
+    parts.append("<section>")
+    parts.append("  <h2>Before you start</h2>")
+    parts.append(f"  <p>{esc(guide['intro'])}</p>")
+    parts.append("</section>")
+    parts.append("<section>")
+    parts.append("  <h2>Steps</h2>")
+    parts.append('  <ol class="rule-list">')
+    for title, body in guide["steps"]:
+        parts.append(f'    <li><strong>{esc(title)}.</strong> {esc(body)}</li>')
+    parts.append("  </ol>")
+    parts.append("</section>")
+    if guide.get("links"):
+        parts.append("<section>")
+        parts.append("  <h2>Official sources and channels</h2>")
+        parts.append('  <ul class="link-list">')
+        for label, href, note in guide["links"]:
+            parts.append(f'    <li><a href="{esc(href)}"><span>{esc(label)}</span><small>{esc(note)}</small></a></li>')
+        parts.append("  </ul>")
+        parts.append("</section>")
+    parts.append("<section>")
+    parts.append("  <p><strong>This is general information, not legal advice.</strong></p>")
+    parts.append("</section>")
+    return "\n".join(parts) + "\n"
+
+
+def howto_app_page(guide: dict, source_updated: str) -> str:
+    title = guide_text(guide.get("title"))
+    summary = guide_text(guide.get("summary"))
+    parts = [
+        front_matter(
+            title,
+            summary[:240],
+            "library/how-to",
+            "/library/how-to/|Next: return to the how-to guides",
+            HOWTO_SOURCE,
+            "beta",
+            "kicker: Using the Semptify app\nstatus: beta\n",
+        )
+    ]
+    parts.append("<section>")
+    parts.append(f'  <p class="meta-line">App screens and wording as of {esc(source_updated)}.</p>')
+    parts.append(f"  <p>{esc(summary)}</p>")
+    parts.append("</section>")
+    parts.append("<section>")
+    parts.append("  <h2>Steps</h2>")
+    parts.append('  <ol class="rule-list">')
+    for step in guide.get("steps") or []:
+        parts.append(f'    <li><strong>{esc(guide_text(step.get("title")))}.</strong> {esc(guide_text(step.get("body")))}</li>')
+    parts.append("  </ol>")
+    parts.append("</section>")
+    tips = [guide_text(tip) for tip in guide.get("tips") or []]
+    if tips:
+        parts.append("<section>")
+        parts.append("  <h2>Things to watch for</h2>")
+        parts.append('  <ul class="rule-list">')
+        for tip in tips:
+            parts.append(f"    <li>{esc(tip)}</li>")
+        parts.append("  </ul>")
+        parts.append("</section>")
+    parts.append("<section>")
+    parts.append("  <h2>Open in the app</h2>")
+    parts.append('  <p><a class="app-link" href="{{app:/}}">Open the Semptify app</a></p>')
+    parts.append("</section>")
+    return "\n".join(parts) + "\n"
+
+
+def howto_index(group_a: list[dict], app_guides: list[dict]) -> str:
+    rows_a = []
+    for guide in group_a:
+        rows_a.append(
+            f'    <li><a href="/library/how-to/{esc(guide["slug"])}/"><span>{esc(guide["title"])}</span>'
+            f'<small>{esc(guide["description"])}</small></a></li>'
+        )
+    rows_app = []
+    for guide in app_guides:
+        rows_app.append(
+            f'    <li><a href="/library/how-to/{esc(guide["id"])}/"><span>{esc(guide_text(guide["title"]))}</span>'
+            f'<small>{esc(guide_text(guide["summary"])[:150])}</small></a></li>'
+        )
+    return front_matter(
+        "How-to guides",
+        "Step-by-step guides for keeping a housing record and for using the Semptify app.",
+        "library/how-to",
+        "/library/how-to/document-everything/|Next: start with documenting",
+        "Written for this static site from the frozen how-to export and adapted public page copy",
+        "beta",
+        "kicker: How-to guides\nstatus: beta\n",
+    ) + (
+        "<section>\n  <h2>Keep your record</h2>\n  <ul class=\"link-list\">\n"
+        + "\n".join(rows_a)
+        + "\n  </ul>\n</section>\n<section>\n  <h2>Using the Semptify app</h2>\n  <p>These guides describe app screens as of the frozen export date. They are instructions for a separate tool, not legal advice.</p>\n  <ul class=\"link-list\">\n"
+        + "\n".join(rows_app)
+        + "\n  </ul>\n</section>\n<section>\n  <h2>Using the bill site</h2>\n  <p>Guides for the separate Minnesota housing bill site are kept with that section rather than duplicated here. <a href=\"/bill/\">Open the bill section</a>.</p>\n</section>\n"
+    )
+
+
+def generate_howto() -> None:
+    payload = load_payload("howto_app.json")
+    app_guides = payload["entries"]
+    source_updated = str(payload.get("source_updated") or "the export date")
+    write_content("library/how-to/index.html", howto_index(GROUP_A_GUIDES, app_guides))
+    for guide in GROUP_A_GUIDES:
+        write_content(f"library/how-to/{guide['slug']}.html", howto_group_a_page(guide))
+    for guide in app_guides:
+        write_content(f"library/how-to/{guide['id']}.html", howto_app_page(guide, source_updated))
+
+
 def main() -> int:
     generate_situations()
-    print("generated situation pages")
+    generate_howto()
+    print("generated situation and how-to pages")
     return 0
 
 

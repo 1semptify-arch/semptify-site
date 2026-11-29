@@ -26,8 +26,22 @@
     "congress.gov",
     "www.congress.gov",
     "govinfo.gov",
-    "www.govinfo.gov"
+    "www.govinfo.gov",
+    "consumerfinance.gov",
+    "www.consumerfinance.gov",
+    "annualcreditreport.com",
+    "www.annualcreditreport.com",
+    "gis.lcc.mn.gov",
+    "leg.mn.gov",
+    "www.leg.mn.gov",
+    "house.mn.gov",
+    "www.house.mn.gov",
+    "house.gov",
+    "www.house.gov",
+    "senate.gov",
+    "www.senate.gov"
   ],
+  "official_host_allowlist_notes": "Phase 2B additions are limited to official government legislative/consumer sources plus AnnualCreditReport.com, which the CFPB identifies as the federally authorized online credit-report channel.",
   "portal_paths": {
     "renters": {"path": "/portal/renters", "todo_confirm": true},
     "providers": {"path": "/portal/providers", "todo_confirm": true},
