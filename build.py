@@ -584,7 +584,7 @@ def build() -> list[dict]:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     if STATIC.exists():
-        shutil.copytree(STATIC, DIST / "static")
+        shutil.copytree(STATIC, DIST / "assets")
     manifest = []
     search_entries = []
     for page in pages:
