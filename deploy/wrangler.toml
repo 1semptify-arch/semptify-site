@@ -1,0 +1,8 @@
+name = "semptify-site"
+compatibility_date = "2025-08-01"
+main = "worker.js"
+workers_dev = true
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
