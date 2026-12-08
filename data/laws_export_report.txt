@@ -1,5 +1,5 @@
 Law export report
-generated: 2026-11-29
+generated: 2026-12-07
 entries exported: 70
 base entries: 7
 expanded entries: 63

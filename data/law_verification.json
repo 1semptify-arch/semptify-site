@@ -2,75 +2,387 @@
  "generated": "2026-12-07",
  "method": "Each entry checked against the official text of its citation (uscode.house.gov, ecfr.gov renderer API, revisor.mn.gov, hud.gov, city sources). Vetted = citation resolves and claims consistent with official text, noting where the cite is a scheme-opening, definitions, or chapter-level section. Beta = discrepancy found or no official text to check. See docs/law-library-verification-2026-12-07.md.",
  "entries": {
-  "fair_housing_enforcement_remedies": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 3613 — official text at uscode.house.gov"},
-  "hud_fair_housing_complaint_process": {"status": "vetted", "checked": "2026-12-07", "source": "24 C.F.R. Part 103 — official text at ecfr.gov", "note": "Cited part is HUD Fair Housing complaint processing; verified current."},
-  "housing_quality_standards": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: 24 C.F.R. § 982.401 now contains only a cross-reference (89 FR 38293, May 2024); the detailed HQS standards moved to 24 CFR 5.703. Entry key points describe the pre-2024 text."},
-  "minneapolis_violations_bureau": {"status": "vetted", "checked": "2026-12-07", "source": "Minneapolis Code of Ordinances ch. 244 (Housing Maintenance Code) — minneapolismn.gov / library.municode.com", "note": "Chapter-level citation. Enforcement runs through Inspections Services and administrative hearings; the ordinance violations bureau mechanism is Minneapolis Code ch. 26."},
-  "minnesota_attorney_general_landlord_tenant": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 8.31 — official text at revisor.mn.gov"},
-  "minnesota_consumer_fraud_act": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 325F.69 — official text at revisor.mn.gov"},
-  "minnesota_deceptive_trade_practices": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 325F.67 — official text at revisor.mn.gov", "note": "Section covers false statements in advertising; broader deceptive-practice list sits in neighboring sections of ch. 325F."},
-  "minnesota_rent_escrow_formal": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.385 — official text at revisor.mn.gov"},
-  "minnesota_tenant_screening_fairness": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.173 — official text at revisor.mn.gov"},
-  "retaliation_protections_accountability": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.285 — official text at revisor.mn.gov", "note": "Retaliation defense sits inside the eviction-actions section; tenant-organizing protections are separately at § 504B.212."},
-  "st_paul_rental_housing_registry": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: St. Paul Legislative Code ch. 246 covers entertainment districts, not rentals. St. Paul has no rental license; the operative program is the Fire Certificate of Occupancy (ch. 40) plus DSI inspections."},
-  "minnesota_tenant_union_protections": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: § 504B.285 is eviction actions and the retaliation defense. The tenant right to organize and form tenant associations is § 504B.212."},
-  "tenant_remedies_landlord_accountability": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.395 — official text at revisor.mn.gov"},
-  "federal_anti_trafficking_housing": {"status": "vetted", "checked": "2026-12-07", "source": "22 U.S.C. § 7101 — official text at uscode.house.gov", "note": "Cited section opens the trafficking-victims subchapter (purposes and findings)."},
-  "vawa_protections_expanded": {"status": "vetted", "checked": "2026-12-07", "source": "34 U.S.C. § 12491 — official text at uscode.house.gov", "note": "Housing protections for victims of domestic violence, dating violence, sexual assault, and stalking."},
-  "landlord_commercial_activity": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. ch. 322C and ch. 333 — official text at revisor.mn.gov", "note": "Cites entity statutes (LLC law; commercial assumed names). Licensing, tax, and data-practice claims are not covered by the cited sections."},
-  "landlord_tenant_as_contract": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. ch. 504B — official text at revisor.mn.gov", "note": "Chapter-level citation; lease-as-contract is common law supported by ch. 504B minimum standards (e.g. §§ 504B.111, 504B.465)."},
-  "minnesota_lease_renewal_nonrenewal": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.135 — official text at revisor.mn.gov", "note": "Cited section covers termination of tenancy at will; renewal and notice detail also sits at §§ 504B.144–504B.147."},
-  "minnesota_mechanics_lien": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 514.01 — official text at revisor.mn.gov"},
-  "minnesota_prompt_payment_contracts": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: Minn. Stat. § 326.975 was repealed in 2007. The current prompt-payment provisions were not confirmed at a single cite."},
-  "minnesota_unconscionable_lease_terms": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: § 504B.121 is 'tenant may not deny title,' not unconscionability. No unconscionable-lease-terms statute was found in ch. 504B; the doctrine is largely common law."},
-  "ucc_article_2a_leases": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 336.2A-101 et seq. — official text at revisor.mn.gov", "note": "Cited section is the article short-title; the article runs through ch. 336."},
-  "entry_access_general": {"status": "beta", "checked": "2026-12-07", "note": "General orientation entry; no single official text to verify against."},
-  "eviction_notice_general": {"status": "beta", "checked": "2026-12-07", "note": "General orientation entry; no single official text to verify against."},
-  "minnesota_condemnation_unfit_housing": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 463.15 — official text at revisor.mn.gov", "note": "Cited section is the definitions section of the condemnation scheme at §§ 463.15–463.26."},
-  "habitability_general": {"status": "beta", "checked": "2026-12-07", "note": "General orientation entry; no single official text to verify against."},
-  "minnesota_warranty_of_habitability": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.161 and Fritz v. Warthen, 213 N.W.2d 339 (Minn. 1973)", "note": "Statute verified at revisor.mn.gov; case verified as a real Minnesota Supreme Court decision."},
-  "continuum_of_care": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: cited 42 U.S.C. § 11302 is the general homeless definition; the Continuum of Care program is codified at 42 U.S.C. §§ 11381–11389."},
-  "emergency_solutions_grants": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 11371 — official text at uscode.house.gov", "note": "Cited section opens the ESG subchapter (§§ 11371–11378); it is the definitions section."},
-  "family_unification_program": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 1437f note — official text at uscode.house.gov", "note": "Family Unification Program sits in the statutory note to § 1437f, as cited."},
-  "home_investment_partnerships": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 12722 — official text at uscode.house.gov", "note": "Cited section opens the HOME subchapter (purposes)."},
-  "hud_income_limits": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 1437a — official text at uscode.house.gov", "note": "Income definitions for assisted housing; annual dollar limits are set by HUD notices and 24 CFR 5.6090."},
-  "hud_vash": {"status": "vetted", "checked": "2026-12-07", "source": "38 U.S.C. § 2011 — official text at uscode.house.gov", "note": "Section text references HUD-VASH explicitly."},
-  "hud_housing_choice_voucher": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 1437f — official text at uscode.house.gov"},
-  "hopwa": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 12901 — official text at uscode.house.gov", "note": "Cited section opens the HOPWA subchapter (purpose)."},
-  "lihtc": {"status": "vetted", "checked": "2026-12-07", "source": "26 U.S.C. § 42 — official text at uscode.house.gov"},
-  "mckinney_vento_homeless": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 11301 — official text at uscode.house.gov", "note": "Cited section is the McKinney-Vento findings-and-purpose opening."},
-  "national_housing_trust_fund": {"status": "vetted", "checked": "2026-12-07", "source": "12 U.S.C. § 4568 — official text at uscode.house.gov"},
-  "project_based_section8": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 1437f — official text at uscode.house.gov", "note": "Same section covers tenant-based and project-based assistance."},
-  "hud_public_housing": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 1437 — official text at uscode.house.gov", "note": "Cited section opens the public-housing subchapter (§§ 1437–1437j)."},
-  "section_202_elderly_housing": {"status": "vetted", "checked": "2026-12-07", "source": "12 U.S.C. § 1701q — official text at uscode.house.gov"},
-  "section_221d3_below_market": {"status": "vetted", "checked": "2026-12-07", "source": "12 U.S.C. § 1715l — official text at uscode.house.gov"},
-  "section_236_below_market": {"status": "vetted", "checked": "2026-12-07", "source": "12 U.S.C. § 1715z-1 — official text at uscode.house.gov"},
-  "hud_section_8_landlord_obligations": {"status": "vetted", "checked": "2026-12-07", "source": "24 C.F.R. § 982.453 — official text at ecfr.gov", "note": "Owner-breach-of-HAP-contract obligations; verified current."},
-  "section_811_disability_housing": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 8013 — official text at uscode.house.gov"},
-  "shelter_plus_care": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 11381 et seq. — official text at uscode.house.gov", "note": "Entry correctly notes Shelter Plus Care was folded into the Continuum of Care; cited range is the CoC subchapter."},
-  "usda_section_515_rural_rental": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 1485 — official text at uscode.house.gov; USDA Rural Development program pages", "note": "Section covers rural low-income housing authorizations; program administered by USDA RD."},
-  "lease_termination_general": {"status": "beta", "checked": "2026-12-07", "note": "General orientation entry; no single official text to verify against."},
-  "rent_increase_general": {"status": "beta", "checked": "2026-12-07", "note": "General orientation entry; no single official text to verify against."},
-  "retaliation_general": {"status": "beta", "checked": "2026-12-07", "note": "General orientation entry; no single official text to verify against."},
-  "security_deposit_general": {"status": "beta", "checked": "2026-12-07", "note": "General orientation entry; no single official text to verify against."},
-  "emotional_support_animals_hud": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: HUD FHEO Notice 2020-01 (issued 2020-01-28) was real guidance but HUD formally withdrew it in September 2025; the entry describes withdrawn guidance without saying so."},
-  "minnesota_service_animal_law": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 256C.02 — official text at revisor.mn.gov", "note": "Public-accommodations disability rights including service-animal access."},
-  "reasonable_accommodation_hud": {"status": "vetted", "checked": "2026-12-07", "source": "24 C.F.R. § 100.204 — official text at ecfr.gov"},
-  "ada_service_animals_public_accommodations": {"status": "vetted", "checked": "2026-12-07", "source": "28 C.F.R. § 36.104 — official text at ecfr.gov", "note": "Service-animal definition for public accommodations."},
-  "service_animals_fha": {"status": "vetted", "checked": "2026-12-07", "source": "42 U.S.C. § 3604(f) — official text at uscode.house.gov", "note": "Disability housing-discrimination subsection covering assistance animals."},
-  "minnesota_constructive_eviction": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: constructive eviction is a common-law doctrine; ch. 504B contains no constructive-eviction statute. Chapter-level citation is a pointer only."},
-  "minneapolis_rent_control_and_just_cause": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: Minneapolis has no rent control or rent stabilization in force (voters authorized it Nov. 2021; the 2023 ballot measure failed; just-cause was paused). Pre-eviction notice exists at Minneapolis Code § 244.2060. \"Ordinance 2022-15\" could not be verified as described."},
-  "landlord_tenant_security_minnesota": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.211 — official text at revisor.mn.gov", "note": "Residential tenant right to privacy; covers landlord entry notice requirements."},
-  "minnesota_rent_receipt": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.118 — official text at revisor.mn.gov", "note": "Payment-of-rent section; subd. 2 requires receipts for cash rent."},
-  "minnesota_utility_shutoff_protection": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 216B.096 — official text at revisor.mn.gov", "note": "Cold-weather rule limiting utility shutoffs for residential customers."},
-  "minnesota_notice_of_sale_new_owner": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: § 504B.151 covers required notice of pending foreclosure for distressed buildings, not ordinary sales. No general Minnesota statute requiring sale notice to tenants was found in ch. 504B; city ordinances cover only affordable-housing buildings."},
-  "minnesota_lockouts_self_help": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 504B.225 — official text at revisor.mn.gov", "note": "Intentional ouster and utility interruption; misdemeanor."},
-  "st_paul_rent_stabilization": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: the real program is St. Paul Legislative Code ch. 193A (ordinance of Nov. 2, 2021, amended by Ord. 22-16 and 22-37), a 3% rent-increase cap. \"Ordinance 18-101\" is not the rent stabilization ordinance."},
-  "minnesota_adult_protective_services": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: § 626.5571 establishes multidisciplinary adult protection teams. APS authority sits in § 626.557 (DHS supervision; county responsibilities in subds. 1a, 11b, 11c)."},
-  "minnesota_financial_exploitation_vulnerable_adults": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: § 609.2325 is criminal abuse of a vulnerable adult. Financial exploitation is § 609.2335 (protective order at § 609.2334)."},
-  "minnesota_harassment_of_vulnerable_adult": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 609.749 — official text at revisor.mn.gov", "note": "General harassment/stalking statute; entry honestly frames application to vulnerable adults."},
-  "minnesota_vulnerable_adults_act": {"status": "vetted", "checked": "2026-12-07", "source": "Minn. Stat. § 626.557 — official text at revisor.mn.gov", "note": "Reporting of maltreatment; subd. 1a assigns APS supervision to DHS."},
-  "minnesota_vulnerable_adult_emergency_services": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: § 626.5571 is the multidisciplinary team section. Emergency adult protective services referrals sit in § 626.557 subd. 11c."},
-  "vulnerable_adult_housing_protections": {"status": "beta", "checked": "2026-12-07", "note": "DISCREPANCY: chapter-level citation; reasonable-accommodation and conservatorship claims point outside ch. 504B (e.g. Minn. Stat. ch. 363A, ch. 524)."}
+  "fair_housing_enforcement_remedies": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 3613 — official text at uscode.house.gov"
+  },
+  "hud_fair_housing_complaint_process": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "24 C.F.R. Part 103 — official text at ecfr.gov",
+   "note": "Cited part is HUD Fair Housing complaint processing; verified current."
+  },
+  "housing_quality_standards": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "24 C.F.R. § 5.703 — HQS definition, official text at ecfr.gov"
+  },
+  "minneapolis_violations_bureau": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minneapolis Code of Ordinances ch. 244 (Housing Maintenance Code) — minneapolismn.gov / library.municode.com",
+   "note": "Chapter-level citation. Enforcement runs through Inspections Services and administrative hearings; the ordinance violations bureau mechanism is Minneapolis Code ch. 26."
+  },
+  "minnesota_attorney_general_landlord_tenant": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 8.31 — official text at revisor.mn.gov"
+  },
+  "minnesota_consumer_fraud_act": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 325F.69 — official text at revisor.mn.gov"
+  },
+  "minnesota_deceptive_trade_practices": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 325F.67 — official text at revisor.mn.gov",
+   "note": "Section covers false statements in advertising; broader deceptive-practice list sits in neighboring sections of ch. 325F."
+  },
+  "minnesota_rent_escrow_formal": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.385 — official text at revisor.mn.gov"
+  },
+  "minnesota_tenant_screening_fairness": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.173 — official text at revisor.mn.gov"
+  },
+  "retaliation_protections_accountability": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.285 — official text at revisor.mn.gov",
+   "note": "Retaliation defense sits inside the eviction-actions section; tenant-organizing protections are separately at § 504B.212."
+  },
+  "st_paul_rental_housing_registry": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "St. Paul Legislative Code ch. 40 — Fire Certificate of Occupancy + DSI inspections; no rental license exists"
+  },
+  "minnesota_tenant_union_protections": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.212 — tenant right to organize + anti-retaliation, verified at revisor.mn.gov"
+  },
+  "tenant_remedies_landlord_accountability": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.395 — official text at revisor.mn.gov"
+  },
+  "federal_anti_trafficking_housing": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "22 U.S.C. § 7101 — official text at uscode.house.gov",
+   "note": "Cited section opens the trafficking-victims subchapter (purposes and findings)."
+  },
+  "vawa_protections_expanded": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "34 U.S.C. § 12491 — official text at uscode.house.gov",
+   "note": "Housing protections for victims of domestic violence, dating violence, sexual assault, and stalking."
+  },
+  "landlord_commercial_activity": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. ch. 322C and ch. 333 — official text at revisor.mn.gov",
+   "note": "Cites entity statutes (LLC law; commercial assumed names). Licensing, tax, and data-practice claims are not covered by the cited sections."
+  },
+  "landlord_tenant_as_contract": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. ch. 504B — official text at revisor.mn.gov",
+   "note": "Chapter-level citation; lease-as-contract is common law supported by ch. 504B minimum standards (e.g. §§ 504B.111, 504B.465)."
+  },
+  "minnesota_lease_renewal_nonrenewal": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.135 — official text at revisor.mn.gov",
+   "note": "Cited section covers termination of tenancy at will; renewal and notice detail also sits at §§ 504B.144–504B.147."
+  },
+  "minnesota_mechanics_lien": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 514.01 — official text at revisor.mn.gov"
+  },
+  "minnesota_prompt_payment_contracts": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 337.10 subd. 3 — prompt payment to subcontractors, verified at revisor.mn.gov"
+  },
+  "minnesota_unconscionable_lease_terms": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "source": "common-law doctrine; no single official statutory text to check"
+  },
+  "ucc_article_2a_leases": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 336.2A-101 et seq. — official text at revisor.mn.gov",
+   "note": "Cited section is the article short-title; the article runs through ch. 336."
+  },
+  "entry_access_general": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "note": "General orientation entry; no single official text to verify against."
+  },
+  "eviction_notice_general": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "note": "General orientation entry; no single official text to verify against."
+  },
+  "minnesota_condemnation_unfit_housing": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 463.15 — official text at revisor.mn.gov",
+   "note": "Cited section is the definitions section of the condemnation scheme at §§ 463.15–463.26."
+  },
+  "habitability_general": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "note": "General orientation entry; no single official text to verify against."
+  },
+  "minnesota_warranty_of_habitability": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.161 and Fritz v. Warthen, 213 N.W.2d 339 (Minn. 1973)",
+   "note": "Statute verified at revisor.mn.gov; case verified as a real Minnesota Supreme Court decision."
+  },
+  "continuum_of_care": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. §§ 11381–11389 — CoC program subchapter, official text at uscode.house.gov"
+  },
+  "emergency_solutions_grants": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. §§ 11371–11378 — ESG subchapter, official text at uscode.house.gov"
+  },
+  "family_unification_program": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 1437f note — official text at uscode.house.gov",
+   "note": "Family Unification Program sits in the statutory note to § 1437f, as cited."
+  },
+  "home_investment_partnerships": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 12722 — official text at uscode.house.gov",
+   "note": "Cited section opens the HOME subchapter (purposes)."
+  },
+  "hud_income_limits": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 1437a — official text at uscode.house.gov",
+   "note": "Income definitions for assisted housing; annual dollar limits are set by HUD notices and 24 CFR 5.6090."
+  },
+  "hud_vash": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "38 U.S.C. § 2011 — official text at uscode.house.gov",
+   "note": "Section text references HUD-VASH explicitly."
+  },
+  "hud_housing_choice_voucher": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 1437f — official text at uscode.house.gov"
+  },
+  "hopwa": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 12901 — official text at uscode.house.gov",
+   "note": "Cited section opens the HOPWA subchapter (purpose)."
+  },
+  "lihtc": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "26 U.S.C. § 42 — official text at uscode.house.gov"
+  },
+  "mckinney_vento_homeless": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 11301 — official text at uscode.house.gov",
+   "note": "Cited section is the McKinney-Vento findings-and-purpose opening."
+  },
+  "national_housing_trust_fund": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "12 U.S.C. § 4568 — official text at uscode.house.gov"
+  },
+  "project_based_section8": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 1437f — official text at uscode.house.gov",
+   "note": "Same section covers tenant-based and project-based assistance."
+  },
+  "hud_public_housing": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 1437 — official text at uscode.house.gov",
+   "note": "Cited section opens the public-housing subchapter (§§ 1437–1437j)."
+  },
+  "section_202_elderly_housing": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "12 U.S.C. § 1701q — official text at uscode.house.gov"
+  },
+  "section_221d3_below_market": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "12 U.S.C. § 1715l — official text at uscode.house.gov"
+  },
+  "section_236_below_market": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "12 U.S.C. § 1715z-1 — official text at uscode.house.gov"
+  },
+  "hud_section_8_landlord_obligations": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "24 C.F.R. § 982.453 — official text at ecfr.gov",
+   "note": "Owner-breach-of-HAP-contract obligations; verified current."
+  },
+  "section_811_disability_housing": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 8013 — official text at uscode.house.gov"
+  },
+  "shelter_plus_care": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 11381 et seq. — official text at uscode.house.gov",
+   "note": "Entry correctly notes Shelter Plus Care was folded into the Continuum of Care; cited range is the CoC subchapter."
+  },
+  "usda_section_515_rural_rental": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 1485 — official text at uscode.house.gov; USDA Rural Development program pages",
+   "note": "Section covers rural low-income housing authorizations; program administered by USDA RD."
+  },
+  "lease_termination_general": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "note": "General orientation entry; no single official text to verify against."
+  },
+  "rent_increase_general": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "note": "General orientation entry; no single official text to verify against."
+  },
+  "retaliation_general": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "note": "General orientation entry; no single official text to verify against."
+  },
+  "security_deposit_general": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "note": "General orientation entry; no single official text to verify against."
+  },
+  "emotional_support_animals_hud": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 3604(f)(3)(B) — FHA reasonable accommodation, official text at uscode.house.gov; HUD FHEO Notice 2020-01 withdrawn Sept. 2025 (disclosed on page)"
+  },
+  "minnesota_service_animal_law": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 256C.02 — official text at revisor.mn.gov",
+   "note": "Public-accommodations disability rights including service-animal access."
+  },
+  "reasonable_accommodation_hud": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "24 C.F.R. § 100.204 — official text at ecfr.gov"
+  },
+  "ada_service_animals_public_accommodations": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "28 C.F.R. § 36.104 — official text at ecfr.gov",
+   "note": "Service-animal definition for public accommodations."
+  },
+  "service_animals_fha": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "42 U.S.C. § 3604(f) — official text at uscode.house.gov",
+   "note": "Disability housing-discrimination subsection covering assistance animals."
+  },
+  "minnesota_constructive_eviction": {
+   "status": "beta",
+   "checked": "2026-12-07",
+   "source": "common-law doctrine; no single official statutory text to check"
+  },
+  "minneapolis_rent_control_and_just_cause": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minneapolis Charter § 4.1(g); Minneapolis Code § 244.2060 — no rent control in effect; verified via minneapolismn.gov/legistar"
+  },
+  "landlord_tenant_security_minnesota": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.211 — official text at revisor.mn.gov",
+   "note": "Residential tenant right to privacy; covers landlord entry notice requirements."
+  },
+  "minnesota_rent_receipt": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.118 — official text at revisor.mn.gov",
+   "note": "Payment-of-rent section; subd. 2 requires receipts for cash rent."
+  },
+  "minnesota_utility_shutoff_protection": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 216B.096 — official text at revisor.mn.gov",
+   "note": "Cold-weather rule limiting utility shutoffs for residential customers."
+  },
+  "minnesota_notice_of_sale_new_owner": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.151 (distressed sales only); § 504B.178 (deposits) — verified at revisor.mn.gov"
+  },
+  "minnesota_lockouts_self_help": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 504B.225 — official text at revisor.mn.gov",
+   "note": "Intentional ouster and utility interruption; misdemeanor."
+  },
+  "st_paul_rent_stabilization": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "St. Paul Legislative Code ch. 193A — 3% rent cap, verified via municode/legistar"
+  },
+  "minnesota_adult_protective_services": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 626.557 — Vulnerable Adults Act protective services, verified at revisor.mn.gov"
+  },
+  "minnesota_financial_exploitation_vulnerable_adults": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 609.2335 — financial exploitation of a vulnerable adult, verified at revisor.mn.gov"
+  },
+  "minnesota_harassment_of_vulnerable_adult": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 609.749 — official text at revisor.mn.gov",
+   "note": "General harassment/stalking statute; entry honestly frames application to vulnerable adults."
+  },
+  "minnesota_vulnerable_adults_act": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 626.557 — official text at revisor.mn.gov",
+   "note": "Reporting of maltreatment; subd. 1a assigns APS supervision to DHS."
+  },
+  "minnesota_vulnerable_adult_emergency_services": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 626.557 subd. 11c — emergency protective services referral, verified at revisor.mn.gov"
+  },
+  "vulnerable_adult_housing_protections": {
+   "status": "vetted",
+   "checked": "2026-12-07",
+   "source": "Minn. Stat. § 363A.08; § 626.557; ch. 524 — MHFA, Vulnerable Adults Act, conservatorship"
+  }
  }
 }

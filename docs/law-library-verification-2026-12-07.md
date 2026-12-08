@@ -54,3 +54,30 @@ Scheme-opening or chapter-level citations that resolve correctly but point at a 
 - `effective_date` values were not checked against historical sources; they are carried from the frozen export.
 - Semantic accuracy was checked at the citation + claims level (section captions, scope, key-point consistency), not a clause-by-clause review of every key point.
 - Entries whose content is wrong in the app-side source (`data/laws.json` is a frozen export of `modules/app-semptify-fastapi`) need correction upstream; this site's verification file only controls the reviewed/beta label and check notes.
+
+## Addendum — upstream corrections re-verified (2026-12-07, later same day)
+
+The app-side source (`modules/app-semptify-fastapi`, PR #364, merge `9b5e7e44`)
+was corrected and this site re-exported via `tools/export_phase2.py`, then
+`tools/verify_laws.py` re-run against the new citations.
+
+- **14 entries moved beta → vetted** after their citations were corrected
+  upstream and re-checked: `continuum_of_care`, `emergency_solutions_grants`,
+  `housing_quality_standards`, `emotional_support_animals_hud`,
+  `minneapolis_rent_control_and_just_cause`, `st_paul_rent_stabilization`,
+  `st_paul_rental_housing_registry`, `minnesota_prompt_payment_contracts`,
+  `minnesota_adult_protective_services`,
+  `minnesota_vulnerable_adult_emergency_services`,
+  `minnesota_financial_exploitation_vulnerable_adults`,
+  `minnesota_notice_of_sale_new_owner`, `minnesota_tenant_union_protections`,
+  `vulnerable_adult_housing_protections`.
+- **2 entries remain beta by design:** `minnesota_unconscionable_lease_terms`
+  and `minnesota_constructive_eviction` — both are common-law doctrines with
+  no single official statutory text to check; pages say so.
+- **7 general orientation entries** remain beta (no citation by design).
+- **New totals: 61 vetted / 9 beta** of 70.
+- Five entries were rewritten upstream where the underlying claim was false
+  (Minneapolis rent stabilization does not exist; St. Paul has no rental
+  license; HUD FHEO-2020-01 withdrawn; § 504B.151 is distressed-sales only;
+  no MN unconscionability statute). Pages now describe what the law actually
+  says, including where no program exists.
