@@ -14,6 +14,14 @@ CONTENT = ROOT / "content"
 DATA = ROOT / "data"
 TODAY = date.today().isoformat()
 LAW_SOURCE = "Adapted from Semptify law library data (frozen export)"
+VERIFICATION_PATH = DATA / "law_verification.json"
+
+
+def load_verification() -> dict:
+    if not VERIFICATION_PATH.exists():
+        return {}
+    data = json.loads(VERIFICATION_PATH.read_text(encoding="utf-8"))
+    return data.get("entries", {})
 
 STATES = [
     "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut",
@@ -52,6 +60,7 @@ def front_matter(
     source: str,
     review_status: str = "beta",
     extra: str = "",
+    reviewed: str = TODAY,
 ) -> str:
     return (
         "---\n"
@@ -59,7 +68,7 @@ def front_matter(
         f"description: {clean_text(description)}\n"
         f"section: {section}\n"
         f"{extra}"
-        f"reviewed: {TODAY}\n"
+        f"reviewed: {reviewed}\n"
         f"source: {source}\n"
         f"review_status: {review_status}\n"
         f"next: {next_spec}\n"
@@ -94,20 +103,27 @@ def directory_for(entry: dict) -> tuple[str, str]:
     return "https://www.usa.gov/courts", "the USA.gov state court directory"
 
 
-def law_page(entry: dict) -> str:
+def law_page(entry: dict, verification: dict | None = None) -> str:
     title = clean_text(entry.get("title"))
     summary = clean_text(entry.get("summary"))
     citation = clean_text(entry.get("citation"))
     key_points = [clean_text(item) for item in entry.get("key_points") or []]
+    vrec = (verification or {}).get(entry.get("id"), {})
+    vetted = vrec.get("status") == "vetted"
+    review_status = "vetted" if vetted else "beta"
+    source = vrec.get("source") or LAW_SOURCE
+    reviewed = vrec.get("checked") or TODAY
+    note = clean_text(vrec.get("note"))
     parts = [
         front_matter(
             title,
             summary[:240],
             "library",
             "/library/law/|Next: return to the law library",
-            LAW_SOURCE,
-            "beta",
-            "kicker: Law library\nstatus: beta\n",
+            source,
+            review_status,
+            f"kicker: Law library\nstatus: {review_status}\n",
+            reviewed=reviewed,
         )
     ]
     parts.append("<section>")
@@ -133,6 +149,8 @@ def law_page(entry: dict) -> str:
     if not citation or not linkable_citation(citation):
         directory, label = directory_for(entry)
         parts.append(f"  <p>No official online source is linked for this entry yet. Use <a href=\"{directory}\">{esc(label)}</a> to reach the relevant official directory.</p>")
+    if note:
+        parts.append(f'  <p class="meta-line">Check note: {esc(note)}</p>')
     parts.append("</section>")
     parts.append("<section>")
     parts.append("  <h2>Dates and enforcement</h2>")
@@ -147,11 +165,17 @@ def law_page(entry: dict) -> str:
     return "\n".join(parts) + "\n"
 
 
-def law_index(entries: list[dict]) -> str:
+def law_index(entries: list[dict], verification: dict | None = None) -> str:
     categories: dict[str, list[dict]] = defaultdict(list)
     for entry in entries:
         categories[clean_text(entry.get("category")) or "uncategorized"].append(entry)
     linked = sum(1 for entry in entries if linkable_citation(clean_text(entry.get("citation"))))
+    vetted = sum(
+        1
+        for entry in entries
+        if (verification or {}).get(entry.get("id"), {}).get("status") == "vetted"
+    )
+    beta = len(entries) - vetted
     parts = [
         front_matter(
             "Law library",
@@ -166,7 +190,10 @@ def law_index(entries: list[dict]) -> str:
     parts.append("<section class=\"notice\">")
     parts.append("  <h2>Honest coverage</h2>")
     parts.append(f"  <p>This library currently has {len(entries)} frozen entries. Most are federal or Minnesota-oriented; general entries are orientation only.</p>")
-    parts.append("  <p>These summaries are beta: they are adapted from unreviewed material and are being checked against the official text. Always read the official source before relying on an entry.</p>")
+    parts.append(
+        f"  <p>{vetted} entries are marked vetted: each was checked against the official text of its citation and the check date is shown on the page. "
+        f"{beta} entries remain beta: they are adapted from unreviewed material or their citation did not match the official text. Always read the official source before relying on an entry.</p>"
+    )
     parts.append("  <p><strong>This is general legal information, not legal advice.</strong></p>")
     parts.append("</section>")
     for category in sorted(categories):
@@ -233,8 +260,13 @@ def placeholder_page(title: str, description: str, body: str, next_spec: str = "
     ) + body
 
 
-def library_index(entries: list[dict]) -> str:
+def library_index(entries: list[dict], verification: dict | None = None) -> str:
     linked = sum(1 for entry in entries if linkable_citation(clean_text(entry.get("citation"))))
+    vetted = sum(
+        1
+        for entry in entries
+        if (verification or {}).get(entry.get("id"), {}).get("status") == "vetted"
+    )
     return front_matter(
         "Library",
         "Plain legal information, situation guidance, record-keeping guides, glossary terms, and static search as they are written and reviewed.",
@@ -245,7 +277,7 @@ def library_index(entries: list[dict]) -> str:
         "kicker: Public information library\nstatus: partial\n",
     ) + f'''<section>
   <h2>Law library</h2>
-  <p>The first part of the public library is available now: {len(entries)} entries, {linked} with citations the build can link to official sources. Review status is beta.</p>
+  <p>The first part of the public library is available now: {len(entries)} entries, {linked} with citations the build can link to official sources. {vetted} law entries are marked vetted after checks against official text; the rest remain beta.</p>
   <ul class="link-list">
     <li><a href="/library/law/"><span>Browse the law library</span><small>available now, beta</small></a></li>
     <li><a href="/library/law/states/"><span>Check state coverage</span><small>honest depth labels</small></a></li>
@@ -369,11 +401,12 @@ def main() -> int:
     entries = data.get("entries", [])
     if not entries:
         raise ValueError("data/laws.json has no entries; run tools/export_phase2.py first")
+    verification = load_verification()
     for entry in entries:
-        write_content(f"library/law/{entry['id']}.html", law_page(entry))
-    write_content("library/law/index.html", law_index(entries))
+        write_content(f"library/law/{entry['id']}.html", law_page(entry, verification))
+    write_content("library/law/index.html", law_index(entries, verification))
     write_content("library/law/states.html", states_page())
-    write_content("library/index.html", library_index(entries))
+    write_content("library/index.html", library_index(entries, verification))
     linked = sum(1 for entry in entries if linkable_citation(clean_text(entry.get("citation"))))
     print(f"generated {len(entries)} law pages; {linked} entries have linkable citations; {len(entries) - linked} do not")
     return 0
