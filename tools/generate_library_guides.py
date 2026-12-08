@@ -287,7 +287,7 @@ def howto_app_page(guide: dict, source_updated: str) -> str:
         parts.append("</section>")
     parts.append("<section>")
     parts.append("  <h2>Open in the app</h2>")
-    parts.append('  <p><a class="app-link" href="{{app:/}}">Open the Semptify app</a></p>')
+    parts.append('  <p><a class="app-link" href="{{app:/preamble}}">Open the Semptify app</a></p>')
     parts.append("</section>")
     return "\n".join(parts) + "\n"
 

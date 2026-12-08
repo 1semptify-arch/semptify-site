@@ -1,8 +1,8 @@
 {
   "site_name": "Semptify",
   "site_url": "https://semptify.org",
-  "app_base": "https://semptify.org/app",
-  "app_base_note": "single constant for all portal links; the app is separate from this information-only site",
+  "app_base": "https://semptify-jsam.onrender.com",
+  "app_base_note": "confirmed working app origin (Render); the app is separate from this information-only site — move to https://app.semptify.org when that hostname is live",
   "official_host_allowlist": [
     "revisor.mn.gov",
     "www.revisor.mn.gov",
@@ -43,14 +43,14 @@
   ],
   "official_host_allowlist_notes": "Phase 2B additions are limited to official government legislative/consumer sources plus AnnualCreditReport.com, which the CFPB identifies as the federally authorized online credit-report channel.",
   "portal_paths": {
-    "renters": {"path": "/portal/renters", "todo_confirm": true},
-    "providers": {"path": "/portal/providers", "todo_confirm": true},
-    "advocates": {"path": "/portal/advocates", "todo_confirm": true},
-    "legal": {"path": "/portal/legal", "todo_confirm": true},
-    "researchers": {"path": "/portal/researchers", "todo_confirm": true},
-    "classroom": {"path": "/portal/classroom", "todo_confirm": true},
-    "developers": {"path": "/portal/developers", "todo_confirm": true},
-    "supporters": {"path": "/portal/supporters", "todo_confirm": true}
+    "renters": {"path": "/preamble", "label": "Get started in the app"},
+    "providers": {"path": "/services", "label": "Open the services catalog"},
+    "advocates": {"path": "/advocacy", "label": "Open the advocacy page"},
+    "legal": {"path": "/legal-research", "label": "Open the research tools"},
+    "researchers": {"path": "/legal-research", "label": "Open the research tools"},
+    "classroom": {"path": "/services", "label": "Open the services catalog"},
+    "developers": {"path": "/developers", "label": "Open the developer hub"},
+    "supporters": {"path": "/donate", "label": "Open the support page"}
   },
   "pillars": [
     {"id": "information", "number": "1", "label": "Information"},

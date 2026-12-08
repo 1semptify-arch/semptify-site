@@ -418,12 +418,18 @@ def render_wing_generated(page: dict, site: dict, pillars: list[dict], promises:
     else:
         parts.append('<p class="notice">No tool is tagged only for this audience yet. The shared path and toolbox still apply.</p>')
     parts.append('</section>')
-    portal_path = site.get("portal_paths", {}).get(wing_id, {}).get("path", "/portal")
+    portal_cfg = site.get("portal_paths", {}).get(wing_id, {})
+    portal_path = portal_cfg.get("path", "/toolbox")
+    portal_label = portal_cfg.get("label") or f"Open the {wing['label']} portal"
+    if portal_cfg.get("todo_confirm"):
+        portal_note = "Portal path is a placeholder pending confirmation in the app."
+    else:
+        portal_note = "Opens the separate Semptify web app."
     parts.append(f'''<section class="portal-panel">
 <h2>Portal</h2>
 <p>The working tools for this audience live in the separate Semptify web app. This site only points the way.</p>
-<p><a class="app-link" href="{esc(app_href(app_base, portal_path))}" data-app-link="true">Open the {esc(wing["label"])} portal</a></p>
-<p class="meta-line">Portal path is a placeholder pending confirmation in the app.</p>
+<p><a class="app-link" href="{esc(app_href(app_base, portal_path))}" data-app-link="true">{esc(portal_label)}</a></p>
+<p class="meta-line">{esc(portal_note)}</p>
 </section>''')
     return "\n".join(parts)
 
