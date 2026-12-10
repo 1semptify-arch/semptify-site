@@ -136,6 +136,19 @@ def app_href(app_base: str, path: str) -> str:
     return app_base.rstrip("/") + path
 
 
+def public_route(path: str) -> str:
+    if path == "/":
+        return "/"
+    return "/" + path.strip("/") + "/"
+
+
+def today_href(app_base: str, path: str, public_routes: set[str]) -> tuple[str, bool]:
+    route = public_route(path)
+    if route in public_routes:
+        return route, False
+    return app_href(app_base, path), True
+
+
 def replace_app_tokens(text: str, app_base: str) -> str:
     def href_repl(match: re.Match[str]) -> str:
         path = match.group(1)
@@ -283,7 +296,7 @@ def entries_by_slot(promises: list[dict]) -> dict[str, list[dict]]:
     return result
 
 
-def render_pillar_generated(page: dict, pillars: list[dict], promises: list[dict], app_base: str) -> str:
+def render_pillar_generated(page: dict, pillars: list[dict], promises: list[dict], app_base: str, public_routes: set[str]) -> str:
     pid = page["meta"].get("pillar", "")
     pillar = next((p for p in pillars if p.get("id") == pid), None)
     if not pillar:
@@ -306,7 +319,10 @@ def render_pillar_generated(page: dict, pillars: list[dict], promises: list[dict
                 app_link = ""
                 today_path = entry.get("today_path", "")
                 if entry.get("status") == "live" and today_path.startswith("/"):
-                    app_link = f' <a href="{esc(app_href(app_base, today_path))}" data-app-link="true">Open in the app</a>'
+                    href, is_app = today_href(app_base, today_path, public_routes)
+                    label = "Open in the app" if is_app else "Open on this site"
+                    app_attr = ' data-app-link="true"' if is_app else ""
+                    app_link = f' <a href="{esc(href)}"{app_attr}>{label}</a>'
                 parts.append(
                     f'<li><a href="/toolbox/{esc(entry["id"])}/"><strong>{esc(entry["name"])}</strong></a> '
                     f'{status_badge(entry.get("status", "planned"))}<br><span class="meta-line">{esc(entry.get("purpose"))}</span><br>{app_link}</li>'
@@ -332,7 +348,7 @@ def render_toolbox_index(promises: list[dict]) -> str:
     return "\n".join(parts)
 
 
-def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], app_base: str) -> str:
+def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], app_base: str, public_routes: set[str]) -> str:
     entry_id = page["meta"].get("entry", "")
     entry = next((e for e in promises if e.get("id") == entry_id), None)
     if not entry:
@@ -348,8 +364,13 @@ def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], 
         if pillar:
             pillar_link = f'<a href="/path/{pillar["id"]}/">{esc(pillar["label"])}</a>'
     today_path = entry.get("today_path", "")
+    onward_href = ""
     if today_path.startswith("/"):
-        onward = f'<p><a class="app-link" href="{esc(app_href(app_base, today_path))}" data-app-link="true">Open in the app</a></p>'
+        href, is_app = today_href(app_base, today_path, public_routes)
+        onward_href = href
+        label = "Open in the app" if is_app else "Open on this site"
+        app_attr = ' data-app-link="true"' if is_app else ""
+        onward = f'<p><a class="app-link" href="{esc(href)}"{app_attr}>{label}</a></p>'
     elif today_path.startswith("http"):
         onward = f'<p><a class="app-link" href="{esc(today_path)}">Open the official source</a></p>'
     elif pillar:
@@ -365,7 +386,8 @@ def render_toolbox_entry(page: dict, promises: list[dict], pillars: list[dict], 
     site_read = ""
     if entry_id in site_read_links:
         href, label = site_read_links[entry_id]
-        site_read = f'<p><a class="secondary-link" href="{esc(href)}">{esc(label)}</a></p>'
+        if public_route(href) != public_route(onward_href):
+            site_read = f'<p><a class="secondary-link" href="{esc(href)}">{esc(label)}</a></p>'
     valid_wings = {"renters", "providers", "advocates", "legal", "researchers", "classroom", "developers", "supporters"}
     if wing in valid_wings:
         audience = f'<a href="/for/{esc(wing)}/">{esc(wing.replace("-", " ").title())}</a>'
@@ -403,7 +425,20 @@ def render_wing_generated(page: dict, site: dict, pillars: list[dict], promises:
         return ""
     entries = [e for e in promises if wing_public_id(e.get("wing", "")) == wing_id]
     labels = {p["id"]: p for p in pillars}
-    parts = ['<section><h2>The steps that matter most here</h2><ul class="link-list">']
+    portal_cfg = site.get("portal_paths", {}).get(wing_id, {})
+    portal_path = portal_cfg.get("path", "/toolbox")
+    portal_label = portal_cfg.get("label") or f"Open the {wing['label']} portal"
+    if portal_cfg.get("todo_confirm"):
+        portal_note = "Portal path is a placeholder pending confirmation in the app."
+    else:
+        portal_note = "Opens the separate Semptify web app."
+    parts = [f'''<section class="portal-panel">
+<h2>Portal</h2>
+<p>The working tools for this audience live in the separate Semptify web app. This site only points the way.</p>
+<p><a class="app-link" href="{esc(app_href(app_base, portal_path))}" data-app-link="true">{esc(portal_label)}</a></p>
+<p class="meta-line">{esc(portal_note)}</p>
+</section>''']
+    parts.append('<section><h2>The steps that matter most here</h2><ul class="link-list">')
     for pid in wing.get("key_pillars", []):
         p = labels.get(pid)
         if p:
@@ -418,19 +453,6 @@ def render_wing_generated(page: dict, site: dict, pillars: list[dict], promises:
     else:
         parts.append('<p class="notice">No tool is tagged only for this audience yet. The shared path and toolbox still apply.</p>')
     parts.append('</section>')
-    portal_cfg = site.get("portal_paths", {}).get(wing_id, {})
-    portal_path = portal_cfg.get("path", "/toolbox")
-    portal_label = portal_cfg.get("label") or f"Open the {wing['label']} portal"
-    if portal_cfg.get("todo_confirm"):
-        portal_note = "Portal path is a placeholder pending confirmation in the app."
-    else:
-        portal_note = "Opens the separate Semptify web app."
-    parts.append(f'''<section class="portal-panel">
-<h2>Portal</h2>
-<p>The working tools for this audience live in the separate Semptify web app. This site only points the way.</p>
-<p><a class="app-link" href="{esc(app_href(app_base, portal_path))}" data-app-link="true">{esc(portal_label)}</a></p>
-<p class="meta-line">{esc(portal_note)}</p>
-</section>''')
     return "\n".join(parts)
 
 
@@ -450,12 +472,12 @@ def render_for_index(site: dict) -> str:
     return "\n".join(parts)
 
 
-def augment_content(page: dict, site: dict, pillars: list[dict], promises: list[dict], app_base: str) -> str:
+def augment_content(page: dict, site: dict, pillars: list[dict], promises: list[dict], app_base: str, public_routes: set[str]) -> str:
     body = page["body"]
     section = page["meta"].get("section", "")
     generated = ""
     if section == "path" and page["meta"].get("pillar"):
-        generated = render_pillar_generated(page, pillars, promises, app_base)
+        generated = render_pillar_generated(page, pillars, promises, app_base, public_routes)
     elif page["url"] == "/path/":
         generated = render_path_index(pillars)
     elif page["url"] == "/for/":
@@ -465,7 +487,7 @@ def augment_content(page: dict, site: dict, pillars: list[dict], promises: list[
     elif page["url"] == "/toolbox/":
         generated = render_toolbox_index(promises)
     elif section == "toolbox" and page["meta"].get("entry"):
-        generated = render_toolbox_entry(page, promises, pillars, app_base)
+        generated = render_toolbox_entry(page, promises, pillars, app_base, public_routes)
     if generated:
         return body + "\n" + generated
     return body
@@ -542,10 +564,10 @@ def review_block_html(page: dict) -> str:
     )
 
 
-def render_page(page: dict, site: dict, pillars: list[dict], promises: list[dict], template: str, search_directory: str = "") -> str:
+def render_page(page: dict, site: dict, pillars: list[dict], promises: list[dict], template: str, search_directory: str = "", public_routes: set[str] | None = None) -> str:
     meta = page["meta"]
     app_base = site.get("app_base", "https://semptify.org/app")
-    content = augment_content(page, site, pillars, promises, app_base)
+    content = augment_content(page, site, pillars, promises, app_base, public_routes or set())
     content = content.replace("{{search_directory}}", search_directory)
     content = replace_app_tokens(content, app_base)
     section = meta.get("section", "")
@@ -579,6 +601,7 @@ def build() -> list[dict]:
     promises = promises_data.get("entries", promises_data if isinstance(promises_data, list) else [])
     template = (TEMPLATES / "base.html").read_text(encoding="utf-8")
     pages = read_pages()
+    public_routes = {page["url"] for page in pages}
     search_directory = render_search_directory(pages)
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -588,7 +611,7 @@ def build() -> list[dict]:
     manifest = []
     search_entries = []
     for page in pages:
-        html_text = render_page(page, site, pillars, promises, template, search_directory)
+        html_text = render_page(page, site, pillars, promises, template, search_directory, public_routes)
         page["output"].parent.mkdir(parents=True, exist_ok=True)
         page["output"].write_text(html_text, encoding="utf-8")
         noindex = page["meta"].get("noindex", "").lower() in {"1", "true", "yes"}

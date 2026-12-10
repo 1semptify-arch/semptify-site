@@ -1,8 +1,8 @@
 {
   "site_name": "Semptify",
   "site_url": "https://semptify.org",
-  "app_base": "https://semptify-jsam.onrender.com",
-  "app_base_note": "confirmed working app origin (Render); the app is separate from this information-only site — move to https://app.semptify.org when that hostname is live",
+  "app_base": "https://semptify.org",
+  "app_base_note": "branded public host for app links; the semptify-site worker serves static pages first and proxies app paths to the Render origin",
   "official_host_allowlist": [
     "revisor.mn.gov",
     "www.revisor.mn.gov",
@@ -43,7 +43,7 @@
   ],
   "official_host_allowlist_notes": "Phase 2B additions are limited to official government legislative/consumer sources plus AnnualCreditReport.com, which the CFPB identifies as the federally authorized online credit-report channel.",
   "portal_paths": {
-    "renters": {"path": "/preamble", "label": "Get started in the app"},
+    "renters": {"path": "/onboarding/start", "label": "Get started in the app"},
     "providers": {"path": "/services", "label": "Open the services catalog"},
     "advocates": {"path": "/advocacy", "label": "Open the advocacy page"},
     "legal": {"path": "/legal-research", "label": "Open the research tools"},

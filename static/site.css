@@ -125,6 +125,10 @@ dd { margin: 0.15rem 0 0.5rem; }
 .term-source { color: var(--muted); font-size: 0.9rem; }
 .slot-id, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
 .portal-panel { background: var(--surface); padding: 1.2rem; margin: 2rem 0; border-left: 3px solid var(--accent); }
+.start-panel { margin-top: 0; }
+.start-panel h2 { margin-top: 0; }
+.start-action { margin: 1rem 0 0.55rem; }
+.start-alternate { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
 .app-link, .primary-link { min-height: 44px; display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: 0.55rem 0.85rem; font-weight: 750; border-radius: 0.25rem; }
 .secondary-link { font-weight: 650; }
 .next-step { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--hairline); }
@@ -147,8 +151,9 @@ th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; colo
 @media (max-width: 720px) {
   body { font-size: 1.1rem; }
   .primary-nav { display: none; }
-  .mobile-menu { display: block; }
-  .header-line { gap: 0.45rem; }
-  .help-action { margin-left: auto; }
+  .mobile-menu { display: block; margin-left: 0; }
+  .header-line { gap: 0.25rem; padding-left: 0.65rem; padding-right: 0.65rem; }
+  .help-action { margin-left: auto; padding-left: 0.5rem; padding-right: 0.5rem; }
+  .search-action, .mobile-menu summary { padding-left: 0.5rem; padding-right: 0.5rem; }
   main { padding-top: 1.6rem; }
 }

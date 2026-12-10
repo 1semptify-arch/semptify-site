@@ -34,8 +34,8 @@
       "status": "live",
       "level": "L0",
       "engine": "content",
-      "today": "Pick a situation guide from the home page.",
-      "today_path": "/",
+      "today": "Open the situation guides and pick the closest fit.",
+      "today_path": "/library/situations",
       "backed_by": [
         "portal"
       ],

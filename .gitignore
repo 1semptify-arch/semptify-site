@@ -3,3 +3,4 @@ _verify/
 __pycache__/
 *.pyc
 data/law_verification_raw.json
+deploy/.wrangler/
